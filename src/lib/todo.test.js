@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import {
   createTask,
   toggleTask,
@@ -41,6 +41,46 @@ describe('createTask', () => {
     expect(a.done).toBe(false)
     expect(a.id).not.toBe(b.id)
   })
+
+  it('id mới không trùng khi tạo liên tiếp trong cùng một mili giây', () => {
+    const ids = new Set(Array.from({ length: 50 }, () => createTask('Việc').id))
+    expect(ids.size).toBe(50)
+  })
+
+  it('hai tab thiếu randomUUID vẫn tạo id khác nhau khi cùng thời điểm', async () => {
+    let fill = 0
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1770000000000)
+    vi.stubGlobal('crypto', {
+      getRandomValues(bytes) {
+        fill += 1
+        bytes.fill(fill)
+        return bytes
+      },
+    })
+    try {
+      vi.resetModules()
+      const tabA = await import('./todo')
+      vi.resetModules()
+      const tabB = await import('./todo')
+      expect(tabA.createTask('Việc A').id).not.toBe(tabB.createTask('Việc B').id)
+    } finally {
+      now.mockRestore()
+      vi.unstubAllGlobals()
+      vi.resetModules()
+    }
+  })
+
+  it('báo lỗi rõ khi trình duyệt không có nguồn ngẫu nhiên an toàn', async () => {
+    vi.stubGlobal('crypto', {})
+    try {
+      vi.resetModules()
+      const { createTask: create } = await import('./todo')
+      expect(() => create('Việc A')).toThrow(/mã nhận diện an toàn/)
+    } finally {
+      vi.unstubAllGlobals()
+      vi.resetModules()
+    }
+  })
 })
 
 describe('toggleTask', () => {
@@ -64,6 +104,12 @@ describe('toggleTask', () => {
     const tasks = [task]
     toggleTask(tasks, task.id)
     expect(tasks[0].done).toBe(false)
+  })
+
+  it('đặt trạng thái đích rõ ràng thay vì đảo trạng thái hiện tại', () => {
+    const task = { ...createTask('Việc A'), done: true }
+    expect(toggleTask([task], task.id, true)[0].done).toBe(true)
+    expect(toggleTask([task], task.id, false)[0].done).toBe(false)
   })
 })
 
@@ -218,5 +264,29 @@ describe('loadTasks và saveTasks', () => {
     expect(result.ok).toBe(false)
     expect(result.error).toMatch(/Chưa lưu được/)
     expect(result.error).toMatch(/hết dung lượng/)
+  })
+
+  it('trùng id: coi cả snapshot là hỏng, giữ raw và không trả hàng nào', () => {
+    const raw = JSON.stringify([
+      { id: 'same', title: 'Việc A', done: false },
+      { id: 'same', title: 'Việc B', done: false },
+    ])
+    localStorage.setItem(STORAGE_KEY, raw)
+
+    const result = loadTasks()
+
+    expect(result).toEqual({ tasks: [], state: 'duplicate', raw, dropped: 0 })
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+  })
+
+  it('saveTasks trả lỗi thay vì ném khi không serialize được', () => {
+    const circular = { id: 't1', title: 'Việc A', done: false }
+    circular.self = circular
+
+    const result = saveTasks([circular])
+
+    expect(result.ok).toBe(false)
+    expect(result.raw).toBe('')
+    expect(result.error).toMatch(/Chưa lưu được/)
   })
 })

@@ -22,11 +22,31 @@ const CONFLICT_MESSAGE =
   'Tab khác vừa thay đổi danh sách nên thay đổi ở tab này chưa được lưu. Tải lại trang để nhận bản mới nhất.'
 const UNREADABLE_MESSAGE =
   'Không đọc lại được localStorage để kiểm tra xung đột nên thay đổi chưa được lưu. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt rồi tải lại trang.'
+const BLOCKED_MESSAGE =
+  'Chưa thực hiện được thao tác vì dữ liệu trong localStorage khóa "todos" đang bị hỏng hoặc không đọc được, nên tab này tạm chỉ đọc. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt hoặc sao lưu, xóa khóa đó trong DevTools > Application > Local Storage rồi tải lại trang.'
+
+const READ_ONLY_STATES = ['corrupt', 'duplicate', 'inaccessible']
+
+function isReadOnly(state) {
+  return READ_ONLY_STATES.includes(state)
+}
+
+function isLocalStorageEvent(event) {
+  if (!event.storageArea) return true
+  try {
+    return event.storageArea === localStorage
+  } catch {
+    return true
+  }
+}
 
 function loadNotice({ state, dropped }) {
   if (state === 'corrupt') {
     const droppedPart = dropped > 0 ? ` (bỏ qua ${dropped} mục không đọc được)` : ''
     return `Dữ liệu đã lưu bị hỏng${droppedPart}. Bản gốc trong localStorage khóa "todos" vẫn giữ nguyên và không bị ghi đè; thay đổi mới trong tab này sẽ không được lưu. Hãy sao lưu hoặc xóa khóa đó trong DevTools > Application > Local Storage rồi tải lại trang.`
+  }
+  if (state === 'duplicate') {
+    return 'Dữ liệu đã lưu có hai việc trùng mã nhận diện nên không xác định được thao tác đang nhắm hàng nào. Bản gốc trong localStorage khóa "todos" vẫn giữ nguyên và không bị ghi đè; tab này tạm chỉ đọc. Hãy sửa hoặc xóa khóa đó trong DevTools > Application > Local Storage rồi tải lại trang.'
   }
   if (state === 'inaccessible') {
     return 'Không đọc được localStorage của trình duyệt. Bản gốc có thể vẫn còn và không bị ghi đè; thay đổi mới trong tab này sẽ không được lưu. Hãy kiểm tra chế độ riêng tư hoặc quyền lưu dữ liệu của trình duyệt rồi tải lại trang.'
@@ -42,8 +62,10 @@ export default function App() {
   const [filter, setFilter] = useState('all')
   const [storageNotice, setStorageNotice] = useState(() => loadNotice(loaded))
 
-  const lastRaw = useRef(loaded.raw)
-  const readOnly = useRef(loaded.state === 'corrupt' || loaded.state === 'inaccessible')
+  // raw và tasks của cùng một snapshot nằm chung một ref: preflight so sánh
+  // đúng raw đã sinh ra danh sách dùng cho phép biến đổi.
+  const snapshot = useRef({ raw: loaded.raw, tasks: loaded.tasks })
+  const readOnly = useRef(isReadOnly(loaded.state))
   const hasUnsaved = useRef(false)
   const wantsFocus = useRef(false)
   const listRef = useRef(null)
@@ -54,14 +76,18 @@ export default function App() {
 
   useEffect(() => {
     function handleStorage(event) {
-      if (event.key !== STORAGE_KEY) return
+      // sessionStorage của iframe cùng origin có thể phát sự kiện trùng khóa
+      // "todos" hoặc key null; không được thay cảnh báo chưa lưu của localStorage.
+      if (!isLocalStorageEvent(event)) return
+      // key === null là localStorage.clear() ở tab khác: cũng làm đổi khóa "todos".
+      if (event.key !== STORAGE_KEY && event.key !== null) return
       if (hasUnsaved.current) {
         setStorageNotice(CONFLICT_MESSAGE)
         return
       }
       const next = loadTasks()
-      readOnly.current = next.state === 'corrupt' || next.state === 'inaccessible'
-      lastRaw.current = next.raw
+      readOnly.current = isReadOnly(next.state)
+      snapshot.current = { raw: next.raw, tasks: next.tasks }
       setTasks(next.tasks)
       setStorageNotice(loadNotice(next))
     }
@@ -77,9 +103,15 @@ export default function App() {
     else inputRef.current?.focus()
   })
 
-  function commit(next) {
+  function commit(update) {
+    if (readOnly.current) {
+      setStorageNotice(BLOCKED_MESSAGE)
+      return false
+    }
+
+    const next = update(snapshot.current.tasks)
     setTasks(next)
-    if (readOnly.current) return
+    snapshot.current.tasks = next
 
     let current
     try {
@@ -87,30 +119,32 @@ export default function App() {
     } catch {
       hasUnsaved.current = true
       setStorageNotice(UNREADABLE_MESSAGE)
-      return
+      return true
     }
-    if (current !== lastRaw.current) {
+    if (current !== snapshot.current.raw) {
       hasUnsaved.current = true
       setStorageNotice(CONFLICT_MESSAGE)
-      return
+      return true
     }
 
     const saved = saveTasks(next)
     if (saved.ok) {
-      lastRaw.current = saved.raw
+      snapshot.current.raw = saved.raw
       hasUnsaved.current = false
       setStorageNotice('')
     } else {
       hasUnsaved.current = true
       setStorageNotice(saved.error)
     }
+    return true
   }
 
   function handleSubmit(event) {
     event.preventDefault()
     try {
       const task = createTask(title)
-      commit([...tasks, task])
+      // Bị chặn thì giữ nguyên nội dung ô nhập để người dùng không mất bản nháp.
+      if (!commit((list) => [...list, task])) return
       setTitle('')
       setError('')
     } catch (err) {
@@ -118,15 +152,17 @@ export default function App() {
     }
   }
 
-  function handleToggle(task) {
-    const leavesView = filter === 'active' ? !task.done : task.done
+  function handleToggle(task, done) {
+    // Dùng trạng thái checkbox yêu cầu thay vì đảo trạng thái trong snapshot:
+    // DOM cũ có thể lệch một nhịp so với listener storage.
+    const leavesView = filter === 'active' ? done : !done
     if (filter !== 'all' && leavesView) wantsFocus.current = true
-    commit(toggleTask(tasks, task.id))
+    commit((list) => toggleTask(list, task.id, done))
   }
 
   function handleDelete(id) {
     wantsFocus.current = true
-    commit(removeTask(tasks, id))
+    commit((list) => removeTask(list, id))
   }
 
   return (
@@ -195,7 +231,7 @@ export default function App() {
                   type="checkbox"
                   aria-label={task.title}
                   checked={task.done}
-                  onChange={() => handleToggle(task)}
+                  onChange={(event) => handleToggle(task, event.target.checked)}
                 />
                 <span className="title">{task.title}</span>
               </label>

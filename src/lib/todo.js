@@ -6,11 +6,17 @@
 export const TITLE_MIN = 1
 export const TITLE_MAX = 100
 
-let seq = 0
-
 function newId() {
-  seq += 1
-  return `t${Date.now().toString(36)}${seq}`
+  const crypto = globalThis.crypto
+  const uuid = crypto?.randomUUID?.()
+  if (uuid) return uuid
+  if (typeof crypto?.getRandomValues !== 'function') {
+    throw new Error(
+      'Trình duyệt không hỗ trợ tạo mã nhận diện an toàn. Hãy cập nhật trình duyệt lên bản mới hơn rồi thử lại.',
+    )
+  }
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
 /**
@@ -27,12 +33,16 @@ export function createTask(title) {
 }
 
 /**
- * Đảo trạng thái hoàn thành của công việc có id tương ứng.
+ * Đặt trạng thái hoàn thành của công việc có id tương ứng.
+ * Truyền `done` để đặt đúng trạng thái đích; bỏ trống thì đảo trạng thái hiện tại.
  * @param {Array<{ id: string, title: string, done: boolean }>} tasks
  * @param {string} id
+ * @param {boolean} [done]
  */
-export function toggleTask(tasks, id) {
-  return tasks.map((task) => (task.id === id ? { ...task, done: !task.done } : task))
+export function toggleTask(tasks, id, done) {
+  return tasks.map((task) =>
+    task.id === id ? { ...task, done: typeof done === 'boolean' ? done : !task.done } : task,
+  )
 }
 
 /**
@@ -85,8 +95,9 @@ function isStoredTask(value) {
 
 /**
  * Đọc danh sách đã lưu, không sửa và không ghi đè dữ liệu gốc.
- * state: 'ok' | 'missing' (chưa có) | 'corrupt' (JSON hoặc phần tử sai) | 'inaccessible' (không đọc được).
+ * state: 'ok' | 'missing' (chưa có) | 'corrupt' (JSON hoặc phần tử sai) | 'duplicate' (trùng id) | 'inaccessible' (không đọc được).
  * Phần tử sai cấu trúc bị bỏ qua và đếm ở `dropped`; phần còn đọc được vẫn trả về.
+ * Trùng id thì cả danh sách bị coi là hỏng: một thao tác trên một hàng sẽ đụng hàng khác.
  * @param {Storage} [storage]
  * @returns {{ tasks: Array<{ id: string, title: string, done: boolean }>, state: string, raw: string|null, dropped: number }}
  */
@@ -110,6 +121,11 @@ export function loadTasks(storage) {
 
   const tasks = parsed.filter(isStoredTask)
   const dropped = parsed.length - tasks.length
+  const ids = new Set()
+  for (const task of tasks) {
+    if (ids.has(task.id)) return { tasks: [], state: 'duplicate', raw, dropped: 0 }
+    ids.add(task.id)
+  }
   return { tasks, state: dropped > 0 ? 'corrupt' : 'ok', raw, dropped }
 }
 
@@ -120,8 +136,9 @@ export function loadTasks(storage) {
  * @returns {{ ok: boolean, raw: string, error: string }}
  */
 export function saveTasks(tasks, storage) {
-  const raw = JSON.stringify(tasks)
+  let raw = ''
   try {
+    raw = JSON.stringify(tasks)
     const store = storage ?? globalThis.localStorage
     store.setItem(STORAGE_KEY, raw)
     return { ok: true, raw, error: '' }
