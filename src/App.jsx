@@ -1,5 +1,14 @@
-import { useState } from 'react'
-import { createTask, toggleTask, countRemaining, filterTasks, removeTask, FILTERS } from './lib/todo'
+import { useEffect, useState } from 'react'
+import {
+  createTask,
+  toggleTask,
+  countRemaining,
+  filterTasks,
+  removeTask,
+  loadTasks,
+  saveTasks,
+  FILTERS,
+} from './lib/todo'
 import './App.css'
 
 const FILTER_LABELS = {
@@ -9,13 +18,17 @@ const FILTER_LABELS = {
 }
 
 export default function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(loadTasks)
   const [title, setTitle] = useState('')
   const [error, setError] = useState('')
   const [filter, setFilter] = useState('all')
 
   const remaining = countRemaining(tasks)
   const visible = filterTasks(tasks, filter)
+
+  useEffect(() => {
+    saveTasks(tasks)
+  }, [tasks])
 
   function handleSubmit(event) {
     event.preventDefault()
