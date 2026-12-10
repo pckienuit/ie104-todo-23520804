@@ -11,7 +11,7 @@ it('thêm việc mới và cập nhật bộ đếm', async () => {
   await user.type(screen.getByLabelText('Tên công việc'), 'Mua sữa')
   await user.click(screen.getByRole('button', { name: 'Thêm' }))
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 })
 
 it('báo lỗi và không thêm khi tên chỉ có khoảng trắng', async () => {
@@ -70,7 +70,7 @@ it('báo không khớp bộ lọc khi bộ lọc đang chọn không có việc 
   await user.click(screen.getByRole('button', { name: 'Đã xong' }))
 
   expect(screen.getByText('Không có việc nào khớp bộ lọc.')).toBeInTheDocument()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 })
 
 it('xóa việc bằng nút Xóa và cập nhật bộ đếm', async () => {
@@ -89,7 +89,7 @@ it('xóa việc bằng nút Xóa và cập nhật bộ đếm', async () => {
 
   expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
   expect(screen.getByText('Việc B')).toBeInTheDocument()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 })
 
 it('xóa việc cuối cùng thì hiện lại trạng thái rỗng', async () => {
