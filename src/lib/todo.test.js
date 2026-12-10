@@ -1,5 +1,14 @@
-import { describe, it, expect } from 'vitest'
-import { createTask, toggleTask, countRemaining, filterTasks, removeTask } from './todo'
+import { describe, it, expect, beforeEach } from 'vitest'
+import {
+  createTask,
+  toggleTask,
+  countRemaining,
+  filterTasks,
+  removeTask,
+  loadTasks,
+  saveTasks,
+  STORAGE_KEY,
+} from './todo'
 
 describe('createTask', () => {
   it('từ chối tên rỗng', () => {
@@ -126,5 +135,36 @@ describe('removeTask', () => {
     const tasks = [a]
     removeTask(tasks, a.id)
     expect(tasks).toHaveLength(1)
+  })
+})
+
+describe('loadTasks và saveTasks', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('lưu rồi đọc lại đúng danh sách', () => {
+    const tasks = [createTask('Việc A'), createTask('Việc B')]
+    saveTasks(tasks)
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(JSON.stringify(tasks))
+    expect(loadTasks()).toEqual(tasks)
+  })
+
+  it('chưa có dữ liệu thì trả mảng rỗng', () => {
+    expect(loadTasks()).toEqual([])
+  })
+
+  it('dữ liệu hỏng không làm sập trang, trả mảng rỗng', () => {
+    localStorage.setItem(STORAGE_KEY, '{hỏng')
+    expect(loadTasks()).toEqual([])
+  })
+
+  it('dữ liệu không phải mảng thì trả mảng rỗng', () => {
+    localStorage.setItem(STORAGE_KEY, '{"a":1}')
+    expect(loadTasks()).toEqual([])
+  })
+
+  it('giữ nguyên trạng thái hoàn thành khi đọc lại', () => {
+    const task = createTask('Việc A')
+    saveTasks(toggleTask([task], task.id))
+    expect(loadTasks()[0].done).toBe(true)
   })
 })

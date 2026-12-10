@@ -64,3 +64,30 @@ export function filterTasks(tasks, filter) {
 export function removeTask(tasks, id) {
   return tasks.filter((task) => task.id !== id)
 }
+
+export const STORAGE_KEY = 'todos'
+
+/**
+ * Đọc danh sách đã lưu. Dữ liệu hỏng hoặc không phải mảng thì coi như danh sách rỗng.
+ * ponytail: chỉ kiểm tra kiểu mảng, chưa kiểm từng phần tử; nâng cấp khi cần đồng bộ đa tab.
+ */
+export function loadTasks() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+/**
+ * Ghi danh sách xuống localStorage. Trình duyệt chặn ghi thì bỏ qua, không làm sập trang.
+ * @param {Array<{ id: string, title: string, done: boolean }>} tasks
+ */
+export function saveTasks(tasks) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  } catch {
+    // Hết dung lượng hoặc chế độ riêng tư: danh sách vẫn dùng được trong phiên hiện tại.
+  }
+}

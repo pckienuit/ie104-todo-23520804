@@ -103,3 +103,18 @@ it('xóa việc cuối cùng thì hiện lại trạng thái rỗng', async () =
   expect(screen.getByText('Chưa có việc nào.')).toBeInTheDocument()
   expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
 })
+
+it('giữ danh sách sau khi ứng dụng được gắn lại từ đầu', async () => {
+  const user = userEvent.setup()
+  const first = render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Tưới cây')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  await user.click(screen.getByRole('checkbox', { name: 'Tưới cây' }))
+  first.unmount()
+
+  render(<App />)
+  expect(screen.getByText('Tưới cây')).toBeInTheDocument()
+  expect(screen.getByRole('checkbox', { name: 'Tưới cây' })).toBeChecked()
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+})
