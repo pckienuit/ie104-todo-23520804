@@ -72,3 +72,34 @@ it('báo không khớp bộ lọc khi bộ lọc đang chọn không có việc 
   expect(screen.getByText('Không có việc nào khớp bộ lọc.')).toBeInTheDocument()
   expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
 })
+
+it('xóa việc bằng nút Xóa và cập nhật bộ đếm', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc A')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc B')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
+
+  const deleteButtons = screen.getAllByRole('button', { name: 'Xóa' })
+  expect(deleteButtons).toHaveLength(2)
+  await user.click(deleteButtons[0])
+
+  expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
+  expect(screen.getByText('Việc B')).toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+})
+
+it('xóa việc cuối cùng thì hiện lại trạng thái rỗng', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc duy nhất')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  await user.click(screen.getByRole('button', { name: 'Xóa' }))
+
+  expect(screen.getByText('Chưa có việc nào.')).toBeInTheDocument()
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+})

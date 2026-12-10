@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createTask, toggleTask, countRemaining, filterTasks, FILTERS } from './lib/todo'
+import { createTask, toggleTask, countRemaining, filterTasks, removeTask, FILTERS } from './lib/todo'
 import './App.css'
 
 const FILTER_LABELS = {
@@ -92,6 +92,13 @@ export default function App() {
                 />
                 <span className="title">{task.title}</span>
               </label>
+              <button
+                type="button"
+                className="delete"
+                onClick={() => setTasks((prev) => removeTask(prev, task.id))}
+              >
+                Xóa
+              </button>
             </li>
           ))}
         </ul>

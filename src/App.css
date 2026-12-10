@@ -156,6 +156,23 @@ h1 {
   text-decoration: line-through;
 }
 
+.list .delete {
+  min-height: 36px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.list .delete:hover {
+  background: #fdf1f0;
+  border-color: var(--danger);
+}
+
 @media (max-width: 480px) {
   .app {
     padding: 24px 16px 48px;
