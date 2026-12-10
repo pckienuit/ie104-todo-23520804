@@ -38,12 +38,12 @@ h1 {
   font: inherit;
   color: inherit;
   background: var(--surface);
-  border: 1px solid #b9b8b2;
+  border: 1px solid var(--control-line);
   border-radius: 8px;
 }
 
 .add-row input::placeholder {
-  color: #9a9a94;
+  color: var(--muted);
 }
 
 .add-row input[aria-invalid='true'] {
@@ -70,6 +70,16 @@ h1 {
   margin: 10px 0 0;
   font-size: 0.875rem;
   color: var(--danger);
+}
+
+.storage-warning {
+  margin: 16px 0 0;
+  padding: 12px;
+  font-size: 0.875rem;
+  color: var(--danger);
+  background: #fdf1f0;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
 }
 
 .count {
@@ -99,13 +109,13 @@ h1 {
   font-size: 0.875rem;
   color: var(--muted);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 999px;
   cursor: pointer;
 }
 
 .filters button:hover {
-  border-color: #b9b8b2;
+  border-color: var(--muted);
 }
 
 .filters button[aria-pressed='true'] {
@@ -163,7 +173,7 @@ h1 {
   font-size: 0.875rem;
   color: var(--danger);
   background: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 8px;
   cursor: pointer;
 }
