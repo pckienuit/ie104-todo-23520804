@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createTask, toggleTask, countRemaining } from './todo'
+import { createTask, toggleTask, countRemaining, filterTasks } from './todo'
 
 describe('createTask', () => {
   it('từ chối tên rỗng', () => {
@@ -74,5 +74,33 @@ describe('countRemaining', () => {
   it('trả về 0 khi mọi việc đã xong', () => {
     const task = createTask('Việc A')
     expect(countRemaining(toggleTask([task], task.id))).toBe(0)
+  })
+})
+
+describe('filterTasks', () => {
+  const a = createTask('Việc A')
+  const b = createTask('Việc B')
+  const tasks = toggleTask([a, b], a.id)
+
+  it('trả về toàn bộ danh sách với bộ lọc all', () => {
+    expect(filterTasks(tasks, 'all')).toHaveLength(2)
+  })
+
+  it('chỉ trả về việc chưa xong với bộ lọc active', () => {
+    expect(filterTasks(tasks, 'active').map((task) => task.title)).toEqual(['Việc B'])
+  })
+
+  it('chỉ trả về việc đã xong với bộ lọc done', () => {
+    expect(filterTasks(tasks, 'done').map((task) => task.title)).toEqual(['Việc A'])
+  })
+
+  it('trả về danh sách rỗng khi không việc nào khớp', () => {
+    expect(filterTasks([], 'done')).toEqual([])
+    expect(filterTasks([a], 'done')).toEqual([])
+  })
+
+  it('không sửa mảng gốc', () => {
+    filterTasks(tasks, 'active')
+    expect(tasks).toHaveLength(2)
   })
 })

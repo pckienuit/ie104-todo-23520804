@@ -85,6 +85,35 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.filters button {
+  min-height: 36px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  border-color: #b9b8b2;
+}
+
+.filters button[aria-pressed='true'] {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .list {
   margin: 0;
   padding: 0;

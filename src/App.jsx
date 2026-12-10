@@ -1,13 +1,21 @@
 import { useState } from 'react'
-import { createTask, toggleTask, countRemaining } from './lib/todo'
+import { createTask, toggleTask, countRemaining, filterTasks, FILTERS } from './lib/todo'
 import './App.css'
+
+const FILTER_LABELS = {
+  all: 'Tất cả',
+  active: 'Chưa xong',
+  done: 'Đã xong',
+}
 
 export default function App() {
   const [tasks, setTasks] = useState([])
   const [title, setTitle] = useState('')
   const [error, setError] = useState('')
+  const [filter, setFilter] = useState('all')
 
   const remaining = countRemaining(tasks)
+  const visible = filterTasks(tasks, filter)
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -54,11 +62,26 @@ export default function App() {
         Còn {remaining} việc
       </p>
 
+      <div className="filters" role="group" aria-label="Lọc công việc">
+        {FILTERS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
+          >
+            {FILTER_LABELS[value]}
+          </button>
+        ))}
+      </div>
+
       {tasks.length === 0 ? (
         <p className="empty">Chưa có việc nào.</p>
+      ) : visible.length === 0 ? (
+        <p className="empty">Không có việc nào khớp bộ lọc.</p>
       ) : (
         <ul className="list">
-          {tasks.map((task) => (
+          {visible.map((task) => (
             <li key={task.id} className={task.done ? 'done' : ''}>
               <label className="row">
                 <input
