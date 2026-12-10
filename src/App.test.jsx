@@ -37,3 +37,38 @@ it('hiện trạng thái rỗng khi chưa có việc', () => {
   render(<App />)
   expect(screen.getByText('Chưa có việc nào.')).toBeInTheDocument()
 })
+
+it('lọc việc chưa xong và đã xong bằng ba nút lọc', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc chưa xong')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc đã xong')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  await user.click(screen.getByRole('checkbox', { name: 'Việc đã xong' }))
+
+  await user.click(screen.getByRole('button', { name: 'Chưa xong' }))
+  expect(screen.getByText('Việc chưa xong')).toBeInTheDocument()
+  expect(screen.queryByText('Việc đã xong')).not.toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Đã xong' }))
+  expect(screen.getByText('Việc đã xong')).toBeInTheDocument()
+  expect(screen.queryByText('Việc chưa xong')).not.toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Tất cả' }))
+  expect(screen.getByText('Việc chưa xong')).toBeInTheDocument()
+  expect(screen.getByText('Việc đã xong')).toBeInTheDocument()
+})
+
+it('báo không khớp bộ lọc khi bộ lọc đang chọn không có việc nào', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc chưa xong')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  await user.click(screen.getByRole('button', { name: 'Đã xong' }))
+
+  expect(screen.getByText('Không có việc nào khớp bộ lọc.')).toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+})

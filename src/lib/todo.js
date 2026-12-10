@@ -42,3 +42,16 @@ export function toggleTask(tasks, id) {
 export function countRemaining(tasks) {
   return tasks.filter((task) => !task.done).length
 }
+
+export const FILTERS = ['all', 'active', 'done']
+
+/**
+ * Lọc danh sách theo bộ lọc đang chọn. Bộ lọc lạ trả về nguyên danh sách.
+ * @param {Array<{ done: boolean }>} tasks
+ * @param {'all' | 'active' | 'done'} filter
+ */
+export function filterTasks(tasks, filter) {
+  if (filter === 'active') return tasks.filter((task) => !task.done)
+  if (filter === 'done') return tasks.filter((task) => task.done)
+  return tasks
+}
