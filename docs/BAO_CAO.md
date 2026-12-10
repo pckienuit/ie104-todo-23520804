@@ -17,26 +17,43 @@ Chức năng theo bảng F1-F6 của đề: thêm việc (F1), đánh dấu hoà
 
 | Mức | Thư mục | Số test | Nội dung |
 | --- | --- | --- | --- |
-| Unit | `src/lib/todo.test.js` | 31 | `createTask` (biên 0/1/100/101 ký tự UTF-16), `toggleTask`, `countRemaining`, `filterTasks`, `removeTask`, `loadTasks`/`saveTasks` (phân biệt `missing`/`corrupt`/`inaccessible`, lọc phần tử `null` hoặc sai kiểu `id`/`title`/`done`, giữ nguyên bản gốc không ghi đè, cảnh báo khi ghi lỗi) |
-| Giao diện | `src/App.test.jsx` | 19 | Thêm, lỗi tên sai, hoàn thành, trạng thái rỗng, lọc, xóa, đọc lại từ localStorage, giữ nguyên dữ liệu hỏng không tự ghi đè, cảnh báo lưu thất bại, kiểm tra xung đột đa tab và đồng bộ sự kiện `storage`, giữ focus bàn phím sau khi xóa hoặc hoàn thành trong bộ lọc |
-| E2E | `e2e/*.spec.js` | 7 | `todo.spec.js` (1), `loc.spec.js` (1), `luu-tru.spec.js` (1), `da-tab.spec.js` (1: hai tab cùng mở không ghi đè mất việc của nhau), `giao-dien.spec.js` (3: tương phản viền control >= 3:1 và placeholder >= 4,5:1, focus sau xóa, focus sau hoàn thành trong `Chưa xong`) |
+| Unit | `src/lib/todo.test.js` | 37 | `createTask` (biên 0/1/100/101 ký tự UTF-16, id không trùng khi tạo liên tiếp trong cùng mili giây, hai tab thiếu `randomUUID` cùng thời điểm vẫn ra id khác, báo lỗi khi trình duyệt không có nguồn ngẫu nhiên), `toggleTask` đặt trạng thái đích thay vì đảo trạng thái, `countRemaining`, `filterTasks`, `removeTask`, `loadTasks`/`saveTasks` (phân biệt `missing`/`corrupt`/`inaccessible`, lọc phần tử `null` hoặc sai kiểu `id`/`title`/`done`, trùng id coi cả snapshot là hỏng, giữ nguyên bản gốc không ghi đè, `setItem` hoặc serialize lỗi trả `ok: false`) |
+| Giao diện | `src/App.test.jsx` | 25 | Thêm, lỗi tên sai, hoàn thành, trạng thái rỗng, lọc, xóa, đọc lại từ localStorage, dữ liệu hỏng không tự ghi đè, cảnh báo lưu thất bại, xung đột và đồng bộ sự kiện `storage`, submit và checkbox từ DOM cũ, sự kiện `sessionStorage` không thay cảnh báo, `localStorage.clear()`, trùng ID, giữ focus bàn phím sau khi xóa hoặc hoàn thành trong bộ lọc |
+| E2E | `e2e/*.spec.js` | 10 | `todo.spec.js` (1), `loc.spec.js` (1), `luu-tru.spec.js` (1), `da-tab.spec.js` (1: hai tab cùng mở không ghi đè mất việc của nhau), `giao-dien.spec.js` (3: tương phản viền control >= 3:1 và placeholder >= 4,5:1, focus sau xóa, focus sau hoàn thành trong `Chưa xong`), `toan-ven.spec.js` (3: DOM cũ sau sự kiện `storage`, trùng ID, dữ liệu hỏng giữ bản nháp) |
 
-Kết quả chạy thật trên máy (Node `v24.24.0`, khớp `engines: 24.x`):
+Kết quả chạy thật trên máy (Node `v24.24.0`, khớp `engines: 24.x`), trên head `64ea46203abcfc487853a239d1a61e2204f08851` của PR #9 (đã merge thành `1342011`):
 
-- `npm test`: 50 test pass, 2 file (31 unit + 19 giao diện).
-- `npm run test:e2e`: 7 test pass, 5 file (Playwright tự build và preview, chạy trên Chromium thật).
-- `npm run build`: thành công, `dist/assets/index-BNXq3_m0.js` 224.46 kB (gzip 70.63 kB), CSS 2.92 kB.
+- `npm test`: 62 test pass, 2 file (37 unit + 25 giao diện).
+- `npm run test:e2e`: 10 test pass, 6 file (Playwright tự build và preview, chạy trên Chromium thật).
+- `npm run build`: thành công, `dist/assets/index-CopeUcNe.js` 225.90 kB (gzip 71.08 kB), CSS 2.92 kB.
+- CI tại đúng head đó: run [48584836929](https://github.com/pckienuit/ie104-todo-23520804/actions/runs/48584836929), `unit-and-build` pass 11s, `e2e` pass 52s.
+
+Ảnh kết quả chạy lệnh của bản hiện tại (ảnh dựng lại từ nội dung file log thật của lần chạy, **không phải** ảnh chụp cửa sổ terminal):
+
+![Kết quả npm test 62 test, dựng từ log chạy tại head 64ea462](images/25-pr9-vitest-62.png)
+
+![Kết quả npm run test:e2e 10 test, dựng từ log chạy tại head 64ea462](images/26-pr9-e2e-10.png)
+
+Ảnh log của lần chạy trước bản sửa PR #9 (50 Vitest + 7 E2E), giữ làm mốc lịch sử, **không phải** kết quả hiện tại:
+
+![Kết quả npm test 50 test của lần chạy trước, dựng từ artifacts/local/npm-test.log](images/01-npm-test.png)
+
+![Kết quả npm run test:e2e 7 test của lần chạy trước, dựng từ artifacts/local/npm-test-e2e.log](images/02-npm-test-e2e.png)
 
 Cải tiến toàn vẹn lưu trữ, tương phản và điều hướng bàn phím sau audit:
 
 - Lưu trữ (`src/lib/todo.js`, `src/App.jsx`): tách rõ trạng thái `missing`, `ok`, `corrupt`, `inaccessible`; kiểm tra từng phần tử (`id` chuỗi khác rỗng, `title` chuỗi không toàn khoảng trắng, `done` kiểu `boolean`); không tự ghi đè dữ liệu hỏng trong `localStorage` khóa `todos`; so sánh snapshot gốc trước khi ghi để phát hiện xung đột giữa hai tab và nghe sự kiện `storage` khi tab chưa có thay đổi chưa lưu; hiện cảnh báo tiếng Việt khi `setItem` thất bại (như `QuotaExceededError`).
 - Khả năng tiếp cận (`src/index.css`, `src/App.css`, `src/App.jsx`): dùng `--control-line: #767670` cho viền ô nhập, nút lọc và nút `Xóa` (tương phản 4,57:1 trên nền trắng, 4,19:1 trên nền trang `#f6f5f2`), placeholder dùng `--muted` `#63636b` (5,95:1 trên nền trắng); đưa focus về checkbox hàng còn lại hoặc ô nhập khi xóa hàng hay khi hoàn thành làm hàng rời bộ lọc `Chưa xong`/`Đã xong`. Giới hạn đã biết: `createTask` đếm độ dài bằng `.length` (đơn vị UTF-16), chưa tách theo grapheme cluster Unicode.
 
-Ảnh kết quả chạy lệnh (ảnh dựng từ file log trong `artifacts/local/`, **không phải** ảnh chụp cửa sổ terminal):
+Ba lỗi còn lại do review độc lập phát hiện, sửa trong PR #9 (`src/App.jsx`, `src/lib/todo.js`, kèm 5 test mới):
 
-![Kết quả chạy npm test dựng từ artifacts/local/npm-test.log](images/01-npm-test.png)
+| Mã | Sửa |
+| --- | --- |
+| P1 | Checkbox dùng `event.target.checked` và `toggleTask(tasks, id, done)` đặt trạng thái đích theo ID. Thao tác trên DOM cũ không còn đảo ngược việc tab khác vừa hoàn thành; focus tính theo trạng thái đích. |
+| P2 | Bỏ nhánh `Date.now` cộng số thứ tự. Thiếu `crypto.randomUUID` thì sinh 16 byte bằng `crypto.getRandomValues`; không có nguồn ngẫu nhiên thì ném lỗi tiếng Việt chỉ cách cập nhật trình duyệt. |
+| `storageArea` | Lọc `event.storageArea` trước nhánh có thay đổi chưa lưu, nên `sessionStorage.clear()` không thay cảnh báo quota; `localStorage.clear()` vẫn đồng bộ danh sách; truy cập `localStorage` bọc `try/catch`. |
 
-![Kết quả chạy npm run test:e2e dựng từ artifacts/local/npm-test-e2e.log](images/02-npm-test-e2e.png)
+Giới hạn: đồng bộ đa tab chỉ **best effort**, không nguyên tử giữa `getItem()` và `setItem()`; so sánh snapshot phát hiện thay đổi đã xảy ra trước lúc đọc, không khóa khoảng giữa đọc và ghi, và không thêm Web Locks để giữ phạm vi sửa nhỏ. Trùng id khiến cả snapshot bị từ chối: người dùng thấy danh sách trống kèm cảnh báo, dữ liệu gốc vẫn còn nguyên.
 
 Ảnh chụp giao diện render thật trên Chromium:
 
@@ -48,7 +65,7 @@ Cải tiến toàn vẹn lưu trữ, tương phản và điều hướng bàn ph
 
 ![Vòng focus nằm trên checkbox hàng còn lại sau khi xóa bằng bàn phím](images/17-focus-sau-xoa.png)
 
-Ảnh đợt dựng trước đó (`06`–`09`, bản trước khi tăng tương phản viền/placeholder):
+Ảnh đợt dựng trước đó (`06`-`09`, bản trước khi tăng tương phản viền/placeholder):
 
 ![Giao diện desktop bản trước](images/06-ui-desktop.png)
 
@@ -68,6 +85,7 @@ Workflow `.github/workflows/ci.yml`: chạy khi có `pull_request` và khi `push
 Kết quả thật:
 
 - Lần chạy đầu trên `main` (run 48553541761, commit 1413f24): cả hai job xanh, 1m52s.
+- Lần chạy đầu tiên trên `main` sau khi merge PR #9 (run [48587124437](https://github.com/pckienuit/ie104-todo-23520804/actions/runs/48587124437), commit `1342011`): `unit-and-build` và `e2e` đều success.
 - PR thử CI đỏ (#4, nhánh `thu-loi`, run 48556374625): sửa 3 kỳ vọng `Còn 1 việc` thành `Còn 2 việc` tại `src/App.test.jsx:14,73,92`. Kết quả `unit-and-build` fail sau 13s, `e2e` bị skip vì `needs`, run kết luận Failure: 3 fail / 33 pass trên 36 test. Dòng log chỉ ra lỗi:
 
 ```
@@ -111,7 +129,16 @@ Ba pull request chức năng ban đầu đã merge (mỗi cái một chức năn
 | #2 | `feature/xoa-cong-viec` (đã xóa) | F3 xóa với `removeTask` + nút `Xóa`, 4 unit + 2 giao diện | 0a1ca5d | 2026-12-10T13:23:38Z |
 | #3 | `feature/luu-tru` (đã xóa) | F6 lưu localStorage khóa `todos` + 2 E2E mới, 5 unit + 1 giao diện | 80c7400 | 2026-12-10T13:26:26Z |
 
-Nhánh sửa lỗi sau audit (`fix/luu-tru-toan-ven`) cũng đi qua pull request, chờ CI xanh và merge vào `main`. PR #4 (`thu-loi`) đã đóng, không merge.
+Các pull request sau đó cũng merge qua đúng quy trình, trừ PR #4 (`thu-loi`) đã đóng:
+
+| PR | Nhánh | Nội dung | Merge commit | Thời điểm merge |
+| --- | --- | --- | --- | --- |
+| #6 | `fix/luu-tru-toan-ven` | F6-01..03: chặn mất bản nháp, từ chối snapshot trùng id, gộp submit từ DOM cũ | 5a08070 | 2026-12-10T15:01:21Z |
+| #7 | `pr/tieu-de-trang-23520804` | đổi `<title>` cho thực nghiệm Phần 4 | 209eda3 | 2026-12-10T15:13:51Z |
+| #8 | `docs/vercel-phan4-23520804` | bằng chứng Vercel Phần 4 và ảnh GitHub còn thiếu | 3f46e55 | 2026-12-10T15:30:53Z |
+| #9 | `fix/ba-lo-hong-toan-ven-23520804` | P1, P2, `storageArea` (mục Phần 1) | 1342011 | 2026-12-10T15:59:56Z |
+
+PR #9 được review độc lập duyệt ở đúng head `64ea462` rồi merge vào `main` thành `1342011`; số test và bản build ở Phần 1 chạy trên đúng head đó.
 
 ![Danh sách pull request trên web GitHub sau khi đóng PR #4](images/13-danh-sach-pr.png)
 
@@ -151,7 +178,7 @@ Repo `pckienuit/ie104-todo-23520804` được nối trực tiếp với Vercel q
 | Framework, build | Vite (Vercel tự nhận), Build Command `npm run build`, Output Directory `dist`, Root `./` |
 | Production Branch | `main` (`Settings -> Environments`: hàng Production theo dõi nhánh `main`) |
 | Deploy production đầu tiên | 2026-12-10, trang "Deployed to Production" báo 8 giây, deployment `ie104-todo-23520804-o8xpwod7k-phan-chi-kiens-projects.vercel.app` |
-| Bản production hiện tại | deployment của commit `209eda3`, Environment `Production`, badge `Current`, Duration 5s, branch `main` |
+| Bản production hiện tại | deployment của commit `1342011` (merge PR #9); trước đó là `209eda3`, Environment `Production`, Duration 5s, branch `main` |
 
 Thực nghiệm đổi tiêu đề trang của đề:
 
@@ -161,7 +188,7 @@ Thực nghiệm đổi tiêu đề trang của đề:
 4. Merge bằng `gh pr merge 7 --merge --match-head-commit 8105e5d...`, GitHub đọc lại `mergedAt = 2026-12-10T15:13:51Z`, merge commit `209eda3`.
 5. Vercel tạo deployment mới cho commit `209eda3` ở Environment `Production`, trạng thái `Ready`, Duration 5s, gắn domain `ie104-todo-23520804.vercel.app` và đặt làm bản `Current`.
 
-Số đo thời gian từ lúc merge đến lúc production cập nhật:
+Số đo thời gian từ lúc merge đến lúc production cập nhật (PR #7):
 
 | Mốc | Giá trị | Nguồn |
 | --- | --- | --- |
@@ -170,7 +197,23 @@ Số đo thời gian từ lúc merge đến lúc production cập nhật:
 | Chênh lệch | 9 giây | hai mốc trên |
 | Thời gian build của chính deployment | 5 giây | trang Deployment Details trên Vercel |
 
-Tôi cũng tự gọi HTTP vào domain production để xác nhận, nhưng script ghi mẫu chỉ còn đúng một mẫu trước merge (`2026-12-10T22:12:06+07:00`, tiêu đề cũ) rồi dừng vì lỗi tiến trình, nên cửa sổ quan sát độc lập chỉ là khoảng `15:12:06Z` đến `15:17:12Z`, không dùng để tính số đo. Con số 9 giây ở trên là chênh lệch giữa hai dấu thời gian thật của GitHub và Vercel, không phải số ước lượng.
+Con số 9 giây này là chênh lệch giữa hai dấu thời gian của nhà cung cấp (GitHub và Vercel), không phải thời gian một trình duyệt thật nhìn thấy bản mới; lần đo độc lập cho PR #7 thất bại nên không có số đo quan sát cho lần đó.
+
+Đo độc lập cho lần merge PR #9 (quan sát bằng trình duyệt, không dùng dấu thời gian của Vercel):
+
+Script `observe_prod_cdp_23520804.mjs` mở trang production qua CDP, mỗi khoảng 5 giây ghi lại thời điểm bắt đầu request, HTTP status và tên file JS trong HTML trả về, làm mới cache mỗi mẫu. Trước khi merge đã có 8 mẫu liên tiếp đều trả asset cũ `assets/index-BNXq3_m0.js`.
+
+| Mốc | Giá trị | Nguồn |
+| --- | --- | --- |
+| `mergedAt` PR #9 | 2026-12-10T15:59:56Z | `gh pr view 9 --json mergedAt` |
+| Mẫu cuối còn asset cũ, bắt đầu request | 2026-12-10T16:00:00.850Z (+4,850 giây sau merge) | `unix 1796918400.850`, HTTP 200, `index-BNXq3_m0.js` |
+| Mẫu đầu có asset mới, bắt đầu request | 2026-12-10T16:00:05.919Z (+9,919 giây sau merge) | `unix 1796918405.919`, HTTP 200, `index-CopeUcNe.js` |
+| Khoảng giữa hai mẫu | 5,069 giây | `window_s` trong dòng `type=result` |
+| Lúc ghi kết quả | 2026-12-10T16:00:06Z | trường `iso_utc` cắt xuống còn giây |
+
+Vì mốc ghi kết quả bị cắt phần lẻ giây, chặn trên chắc chắn đúng là 2026-12-10T16:00:07Z, tức 11,00 giây sau merge. Kết luận: bản production đổi sang bundle mới trong khoảng **4,85 đến 11,00 giây** sau `mergedAt`. Đây là khoảng, không phải con số chính xác: mẫu cũ được ghi nhận ở thời điểm bắt đầu request nên bản mới có thể đã lên ngay sau đó, còn mẫu mới chỉ chứng minh bản mới đã có trước lúc request đó kết thúc. Khoảng này cũng gồm độ trễ mạng và thời gian tải trang, và mỗi mốc chỉ chính xác tới giây.
+
+Bản ghi thô của lần đo: `artifacts/vercel/poll-production-pr9-cdp.jsonl` (10 dòng, gồm 8 mẫu asset cũ, 1 mẫu asset mới và 1 dòng `type=result`; không chứa cookie, token hay header xác thực). Log của các lần đo hỏng trước đó không được trộn vào tệp này.
 
 Ảnh và tệp bằng chứng:
 
@@ -184,11 +227,11 @@ Tôi cũng tự gọi HTTP vào domain production để xác nhận, nhưng scri
 
 ![Giao diện production render thật sau merge](images/24-vercel-ui-production.png)
 
-Tệp thô trong `artifacts/vercel/`: `prod-truoc-merge.html` (title `Việc cần làm`), `prod-sau-merge.html` (title `Việc cần làm | IE104 23520804`), `prod-sau-merge.headers` (HTTP/2 200, `server: Vercel`), `poll-production.jsonl` (mẫu duy nhất trước merge), `branch-protection.json`.
+Tệp thô trong `artifacts/vercel/`: `prod-truoc-merge.html` (title `Việc cần làm`), `prod-sau-merge.html` (title `Việc cần làm | IE104 23520804`), `prod-sau-merge.headers` (HTTP/2 200, `server: Vercel`), `poll-production.jsonl` (mẫu duy nhất trước merge của PR #7), `poll-production-pr9-cdp.jsonl` (toàn bộ 10 dòng của lần quan sát PR #9), `branch-protection.json`.
 
 Hai điểm cần biết khi mở link: bản preview đang bật Vercel Authentication mặc định nên gọi không kèm phiên đăng nhập sẽ trả 302 về trang đăng nhập Vercel, còn bản production mở công khai HTTP 200; và ảnh `20`, `21` là ảnh chụp trang view-source trong Chromium, không có thanh địa chỉ, nên tiêu đề được đối chiếu thêm bằng hai tệp HTML thô ở trên.
 
-Ghi chú trạng thái trung thực: phần Vercel (nhập repo, build `npm run build` ra `dist`, Production Branch `main`, preview, production, số đo sau merge) đã hoàn tất và có bằng chứng đọc lại từ GitHub, Vercel và HTTP thật. Các thay đổi mã nguồn sau audit tiếp tục đi qua pull request riêng và không nằm trong phần này; báo cáo không khẳng định gì thêm về đồng bộ đa tab ngoài những gì đã ghi ở Phần 1.
+Ghi chú trạng thái trung thực: phần Vercel (nhập repo, build `npm run build` ra `dist`, Production Branch `main`, preview, production, số đo sau merge) đã hoàn tất và có bằng chứng đọc lại từ GitHub, Vercel, HTTP và một cửa sổ quan sát bằng trình duyệt. Bản sửa cuối cùng (PR #9) đã merge thành `1342011`; báo cáo chỉ khẳng định đồng bộ đa tab ở mức best effort như ghi tại Phần 1.
 
 ## Mở rộng A và B: không chọn
 
@@ -226,9 +269,10 @@ Tên công việc là nội dung do người dùng nhập, có thể chứa thô
 
 ## Ghi chú trung thực về môi trường đo
 
-- Bộ số liệu và ảnh mới ở Phần 1 (`50` Vitest test, `7` E2E test, `build`) được chạy thật trên máy với Node `v24.24.0` (khớp `engines: 24.x` trong `package.json` và môi trường Node 24 của GitHub Actions); các lượt chạy trước đó trên máy dùng Node hệ thống `v26.8.2`.
-- Các ảnh `01`, `02`, `03`, `10`, `11`, `12` là ảnh dựng lại từ nội dung file log/JSON/CLI thật trong `artifacts/` và `docs/evidence/`, **không phải** ảnh chụp cửa sổ terminal hay giao diện web GitHub.
-- Các ảnh `06`–`09` và `14`–`17` là ảnh chụp giao diện ứng dụng render thật trên Chromium; các ảnh `04`, `05`, `13` là ảnh chụp giao diện web GitHub.
-- Các ảnh `18`–`24` chụp ngày 10/12/2026 từ trình duyệt đã đăng nhập: `18` và `19` là giao diện web GitHub (PR #4 lúc mở lại và trang Settings -> Branches), `20`, `21`, `24` là Chromium render trang thật (hai ảnh view-source và một ảnh giao diện production), `22` là dashboard Vercel, `23` là trang Actions của run 48575666560.
-- Số đo Phần 4 dùng dấu thời gian đọc lại từ GitHub và Vercel; script tự gọi HTTP chỉ giữ được một mẫu trước merge nên khoảng quan sát riêng không dùng để tính số đo, đã ghi rõ ngay trong mục Phần 4.
+- Bộ số liệu ở Phần 1 (`62` Vitest test, `10` E2E test, `build`) chạy thật trên máy với Node `v24.24.0` (khớp `engines: 24.x` trong `package.json` và môi trường Node 24 của GitHub Actions), trên đúng head `64ea462` mà PR #9 được merge; các lượt chạy trước đó trên máy dùng Node hệ thống `v26.8.2`.
+- Các ảnh `01`, `02` là ảnh dựng lại từ log của lần chạy trước bản sửa PR #9 (`50` Vitest, `7` E2E), giữ làm mốc lịch sử. Ảnh `03`, `10`, `11`, `12` là ảnh dựng lại từ nội dung file log/JSON/CLI thật trong `artifacts/` và `docs/evidence/`. Tất cả các ảnh dựng này **không phải** ảnh chụp cửa sổ terminal hay giao diện web GitHub.
+- Các ảnh `06`-`09` và `14`-`17` là ảnh chụp giao diện ứng dụng render thật trên Chromium; các ảnh `04`, `05`, `13` là ảnh chụp giao diện web GitHub.
+- Các ảnh `18`-`24` chụp ngày 10/12/2026 từ trình duyệt đã đăng nhập: `18` và `19` là giao diện web GitHub (PR #4 lúc mở lại và trang Settings -> Branches), `20`, `21`, `24` là Chromium render trang thật (hai ảnh view-source và một ảnh giao diện production), `22` là dashboard Vercel, `23` là trang Actions của run 48575666560.
+- Ảnh `25`, `26` là ảnh dựng lại từ log của lần chạy `62` Vitest và `10` E2E tại head `64ea462`; phần log giữ nguyên văn, chỉ lược dòng `RUN` chứa đường dẫn máy, và ảnh có ghi rõ đây là ảnh dựng chứ không phải ảnh chụp cửa sổ terminal.
+- Số đo Phần 4 tách làm hai: PR #7 chỉ có chênh lệch dấu thời gian GitHub và Vercel, không có quan sát trình duyệt; PR #9 có cửa sổ quan sát CDP liên tục và chỉ kết luận theo khoảng `4,85` đến `11,00` giây, không nhận con số trung gian nào là độ trễ chính xác.
 - Không có số liệu log nào được sửa tay; mọi kết quả sai/thiếu đều ghi rõ hiện trạng.
