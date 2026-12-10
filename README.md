@@ -7,7 +7,7 @@ Bài thực hành IE104.R11, MSSV 23520804.
 - Logic thuần: `src/lib/todo.js`. Giao diện: `src/App.jsx`.
 - Test: `npm test` (unit + giao diện), `npm run test:e2e` (Playwright tự build và preview).
 - CI: `.github/workflows/ci.yml`, hai job `unit-and-build` và `e2e`, E2E chạy sau khi unit và build qua.
-- Deploy: Vercel, production branch `main`; mỗi pull request có preview riêng.
+- Deploy: Vercel (production branch `main`, mỗi pull request một preview). Chưa nối repo với Vercel vì chưa có phiên đăng nhập Vercel trên máy; xem mục Phần 4 trong `docs/BAO_CAO.md`.
 - Báo cáo: `docs/BAO_CAO.md`, ảnh chụp trong `docs/images/`.
 
 ## Lệnh

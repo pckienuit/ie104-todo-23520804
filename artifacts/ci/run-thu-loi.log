@@ -1,0 +1,651 @@
+unit-and-build	Run npm test	﻿2026-12-10T13:27:10.7502773Z ##[group]Run npm test
+unit-and-build	Run npm test	2026-12-10T13:27:10.7503095Z [36;1mnpm test[0m
+unit-and-build	Run npm test	2026-12-10T13:27:10.7521233Z shell: /usr/bin/bash -e {0}
+unit-and-build	Run npm test	2026-12-10T13:27:10.7521522Z ##[endgroup]
+unit-and-build	Run npm test	2026-12-10T13:27:10.8277544Z 
+unit-and-build	Run npm test	2026-12-10T13:27:10.8278521Z > ie104-todo-23520804@1.0.0 test
+unit-and-build	Run npm test	2026-12-10T13:27:10.8279044Z > vitest run
+unit-and-build	Run npm test	2026-12-10T13:27:10.8279164Z 
+unit-and-build	Run npm test	2026-12-10T13:27:11.0875912Z 
+unit-and-build	Run npm test	2026-12-10T13:27:11.0879330Z [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/ie104-todo-23520804/ie104-todo-23520804[39m
+unit-and-build	Run npm test	2026-12-10T13:27:11.0880073Z 
+unit-and-build	Run npm test	2026-12-10T13:27:11.6431251Z  [32m✓[39m src/lib/todo.test.js [2m([22m[2m27 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1672340Z  [31m❯[39m src/App.test.jsx [2m([22m[2m9 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 489[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1673259Z [31m   [31m×[31m thêm việc mới và cập nhật bộ đếm[39m[32m 103[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1674108Z    [32m✓[39m báo lỗi và không thêm khi tên chỉ có khoảng trắng[32m 29[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1674809Z    [32m✓[39m đánh dấu hoàn thành bằng checkbox mang tên việc[32m 48[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1675288Z    [32m✓[39m hiện trạng thái rỗng khi chưa có việc[32m 2[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1675804Z    [32m✓[39m lọc việc chưa xong và đã xong bằng ba nút lọc[32m 115[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1676399Z [31m   [31m×[31m báo không khớp bộ lọc khi bộ lọc đang chọn không có việc nào[39m[32m 48[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1676971Z [31m   [31m×[31m xóa việc bằng nút Xóa và cập nhật bộ đếm[39m[32m 60[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1677722Z    [32m✓[39m xóa việc cuối cùng thì hiện lại trạng thái rỗng[32m 43[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1678280Z    [32m✓[39m giữ danh sách sau khi ứng dụng được gắn lại từ đầu[32m 37[2mms[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1714582Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1715473Z [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1715770Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1718571Z [41m[1m FAIL [22m[49m src/App.test.jsx[2m > [22mthêm việc mới và cập nhật bộ đếm
+unit-and-build	Run npm test	2026-12-10T13:27:12.1723654Z [31m[1mTestingLibraryElementError[22m: Unable to find an element with the text: Còn 2 việc. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+unit-and-build	Run npm test	2026-12-10T13:27:12.1724371Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1724521Z Ignored nodes: comments, script, style
+unit-and-build	Run npm test	2026-12-10T13:27:12.1724952Z [36m<body>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1725227Z   [36m<div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1725831Z     [36m<main[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1726146Z       [33mclass[31m=[32m"app"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1726487Z     [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1726739Z       [36m<h1>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1727036Z         [0mViệc cần làm[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1727528Z       [36m</h1>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1727923Z       [36m<form[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1728261Z         [33mclass[31m=[32m"add-form"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1728608Z         [33mnovalidate[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1728878Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1729169Z         [36m<label[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1729529Z           [33mfor[31m=[32m"task-title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1729822Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1730127Z           [0mTên công việc[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1730399Z         [36m</label>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1730657Z         [36m<div[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1730946Z           [33mclass[31m=[32m"add-row"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1731277Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1731522Z           [36m<input[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1731833Z             [33mautocomplete[31m=[32m"off"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1732249Z             [33mid[31m=[32m"task-title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1732559Z             [33mname[31m=[32m"title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1733158Z             [33mplaceholder[31m=[32m"Ví dụ: Nộp báo cáo"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1733547Z             [33mvalue[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1733958Z           [36m/>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1734212Z           [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1734556Z             [33mtype[31m=[32m"submit"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1734844Z           [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1735091Z             [0mThêm[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1735383Z           [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1735648Z         [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1735944Z       [36m</form>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1736327Z       [36m<p[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1736705Z         [33maria-live[31m=[32m"polite"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1737376Z         [33mclass[31m=[32m"count"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1737840Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1738152Z         [0mCòn [0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1738394Z         [0m1[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1738663Z         [0m việc[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1738914Z       [36m</p>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1739180Z       [36m<div[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1739526Z         [33maria-label[31m=[32m"Lọc công việc"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1739873Z         [33mclass[31m=[32m"filters"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1740187Z         [33mrole[31m=[32m"group"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1740465Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1740737Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1741064Z           [33maria-pressed[31m=[32m"true"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1741396Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1741730Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1742093Z           [0mTất cả[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1742582Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1742849Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1743153Z           [33maria-pressed[31m=[32m"false"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1743574Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1743950Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1744278Z           [0mChưa xong[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1744687Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1745029Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1745496Z           [33maria-pressed[31m=[32m"false"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1745987Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1746365Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1746696Z           [0mĐã xong[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1747319Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1747745Z       [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1748099Z       [36m<ul[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1748518Z         [33mclass[31m=[32m"list"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1748886Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1749236Z         [36m<li[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1749670Z           [33mclass[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1750018Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1750381Z           [36m<label[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1750780Z             [33mclass[31m=[32m"row"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1751214Z           [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1751581Z             [36m<input[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1752049Z               [33maria-label[31m=[32m"Mua sữa"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1752619Z               [33mtype[31m=[32m"checkbox"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1753079Z             [36m/>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1753468Z             [36m<span[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1753956Z               [33mclass[31m=[32m"title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1754365Z             [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1754734Z               [0mMua sữa[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1755118Z             [36m</span>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1755528Z           [36m</label>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1755882Z           [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1756331Z             [33mclass[31m=[32m"delete"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1756793Z             [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1757436Z           [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1757882Z             [0mXóa[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1758243Z           [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1758625Z         [36m</li>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1759212Z       [36m</ul>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1759582Z     [36m</main>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1760032Z   [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1760397Z [36m</body>[31m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1761225Z [90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1762203Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1763189Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1764085Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1764763Z [36m [2m❯[22m src/App.test.jsx:[2m14:17[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1768121Z     [90m 12|[39m   [35mawait[39m user[33m.[39m[34mclick[39m(screen[33m.[39m[34mgetByRole[39m([32m'button'[39m[33m,[39m { name[33m:[39m [32m'Thêm'[39m }))
+unit-and-build	Run npm test	2026-12-10T13:27:12.1769646Z     [90m 13|[39m   [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m'Mua sữa'[39m))[33m.[39m[34mtoBeInTheDocument[39m()
+unit-and-build	Run npm test	2026-12-10T13:27:12.1770860Z     [90m 14|[39m   [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m'Còn 2 việc'[39m))[33m.[39m[34mtoBeInTheDocument[39m()
+unit-and-build	Run npm test	2026-12-10T13:27:12.1771673Z     [90m   |[39m                 [31m^[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1772148Z     [90m 15|[39m })
+unit-and-build	Run npm test	2026-12-10T13:27:12.1772480Z     [90m 16|[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1772713Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1773067Z [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1773354Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1774023Z [41m[1m FAIL [22m[49m src/App.test.jsx[2m > [22mbáo không khớp bộ lọc khi bộ lọc đang chọn không có việc nào
+unit-and-build	Run npm test	2026-12-10T13:27:12.1775758Z [31m[1mTestingLibraryElementError[22m: Unable to find an element with the text: Còn 2 việc. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+unit-and-build	Run npm test	2026-12-10T13:27:12.1776742Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1776980Z Ignored nodes: comments, script, style
+unit-and-build	Run npm test	2026-12-10T13:27:12.1777809Z [36m<body>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1778160Z   [36m<div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1778564Z     [36m<main[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1778924Z       [33mclass[31m=[32m"app"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1779263Z     [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1779623Z       [36m<h1>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1780054Z         [0mViệc cần làm[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1780459Z       [36m</h1>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1780791Z       [36m<form[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1781246Z         [33mclass[31m=[32m"add-form"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1781683Z         [33mnovalidate[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1782098Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1782477Z         [36m<label[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1782890Z           [33mfor[31m=[32m"task-title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1783363Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1783803Z           [0mTên công việc[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1784209Z         [36m</label>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1784600Z         [36m<div[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1785054Z           [33mclass[31m=[32m"add-row"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1785487Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1785838Z           [36m<input[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1786325Z             [33mautocomplete[31m=[32m"off"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1786834Z             [33mid[31m=[32m"task-title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1787584Z             [33mname[31m=[32m"title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1788208Z             [33mplaceholder[31m=[32m"Ví dụ: Nộp báo cáo"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1788739Z             [33mvalue[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1789533Z           [36m/>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1789930Z           [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1790341Z             [33mtype[31m=[32m"submit"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1790793Z           [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1791195Z             [0mThêm[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1791583Z           [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1792176Z         [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1792514Z       [36m</form>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1793071Z       [36m<p[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1793494Z         [33maria-live[31m=[32m"polite"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1794033Z         [33mclass[31m=[32m"count"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1794468Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1794821Z         [0mCòn [0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1795199Z         [0m1[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1795548Z         [0m việc[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1795928Z       [36m</p>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1796258Z       [36m<div[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1796850Z         [33maria-label[31m=[32m"Lọc công việc"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1797609Z         [33mclass[31m=[32m"filters"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1798057Z         [33mrole[31m=[32m"group"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1798510Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1798842Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1799318Z           [33maria-pressed[31m=[32m"false"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1799809Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1800199Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1800568Z           [0mTất cả[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1800943Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1801370Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1801780Z           [33maria-pressed[31m=[32m"false"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1802289Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1802672Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1803021Z           [0mChưa xong[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1803422Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1803808Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1804301Z           [33maria-pressed[31m=[32m"true"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1804749Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1805175Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1805518Z           [0mĐã xong[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1805859Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1806273Z       [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1806644Z       [36m<p[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1807316Z         [33mclass[31m=[32m"empty"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1807934Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1808424Z         [0mKhông có việc nào khớp bộ lọc.[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1808851Z       [36m</p>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1809225Z     [36m</main>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1809603Z   [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1809980Z [36m</body>[31m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1810778Z [90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1811664Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1812544Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1813410Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1814114Z [36m [2m❯[22m src/App.test.jsx:[2m73:17[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1814722Z     [90m 71|[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1815379Z     [90m 72|[39m   expect(screen.getByText('Không có việc nào khớp bộ lọc.')).toBeInThe…
+unit-and-build	Run npm test	2026-12-10T13:27:12.1816406Z     [90m 73|[39m   [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m'Còn 2 việc'[39m))[33m.[39m[34mtoBeInTheDocument[39m()
+unit-and-build	Run npm test	2026-12-10T13:27:12.1817424Z     [90m   |[39m                 [31m^[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1817933Z     [90m 74|[39m })
+unit-and-build	Run npm test	2026-12-10T13:27:12.1818268Z     [90m 75|[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1818485Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1818783Z [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1819070Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1819554Z [41m[1m FAIL [22m[49m src/App.test.jsx[2m > [22mxóa việc bằng nút Xóa và cập nhật bộ đếm
+unit-and-build	Run npm test	2026-12-10T13:27:12.1821188Z [31m[1mTestingLibraryElementError[22m: Unable to find an element with the text: Còn 2 việc. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+unit-and-build	Run npm test	2026-12-10T13:27:12.1822454Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1822698Z Ignored nodes: comments, script, style
+unit-and-build	Run npm test	2026-12-10T13:27:12.1823249Z [36m<body>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1823598Z   [36m<div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1823926Z     [36m<main[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1824313Z       [33mclass[31m=[32m"app"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1824743Z     [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1825112Z       [36m<h1>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1825551Z         [0mViệc cần làm[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1825923Z       [36m</h1>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1826271Z       [36m<form[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1826744Z         [33mclass[31m=[32m"add-form"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1827470Z         [33mnovalidate[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1828087Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1828445Z         [36m<label[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1828856Z           [33mfor[31m=[32m"task-title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1829251Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1829656Z           [0mTên công việc[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1830036Z         [36m</label>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1830369Z         [36m<div[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1830810Z           [33mclass[31m=[32m"add-row"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1831194Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1831518Z           [36m<input[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1831944Z             [33mautocomplete[31m=[32m"off"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1832350Z             [33mid[31m=[32m"task-title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1832824Z             [33mname[31m=[32m"title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1833451Z             [33mplaceholder[31m=[32m"Ví dụ: Nộp báo cáo"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1833857Z             [33mvalue[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1834148Z           [36m/>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1834498Z           [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1834908Z             [33mtype[31m=[32m"submit"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1835273Z           [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1835633Z             [0mThêm[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1835938Z           [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1836281Z         [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1836624Z       [36m</form>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1836972Z       [36m<p[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1837627Z         [33maria-live[31m=[32m"polite"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1838060Z         [33mclass[31m=[32m"count"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1838660Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1838962Z         [0mCòn [0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1839196Z         [0m1[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1839500Z         [0m việc[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1839748Z       [36m</p>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1840015Z       [36m<div[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1840348Z         [33maria-label[31m=[32m"Lọc công việc"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1840692Z         [33mclass[31m=[32m"filters"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1841017Z         [33mrole[31m=[32m"group"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1841320Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1841587Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1841886Z           [33maria-pressed[31m=[32m"true"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1842466Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1842746Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1843005Z           [0mTất cả[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1843315Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1843575Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1843888Z           [33maria-pressed[31m=[32m"false"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1844257Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1844551Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1844805Z           [0mChưa xong[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1845062Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1845357Z         [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1845675Z           [33maria-pressed[31m=[32m"false"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1845999Z           [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1846356Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1846588Z           [0mĐã xong[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1846861Z         [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1847348Z       [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1847884Z       [36m<ul[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1848157Z         [33mclass[31m=[32m"list"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1848521Z       [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1848782Z         [36m<li[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1849062Z           [33mclass[31m=[32m""[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1849366Z         [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1849614Z           [36m<label[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1849903Z             [33mclass[31m=[32m"row"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1850229Z           [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1850468Z             [36m<input[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1850801Z               [33maria-label[31m=[32m"Việc B"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1851165Z               [33mtype[31m=[32m"checkbox"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1851475Z             [36m/>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1851727Z             [36m<span[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1852051Z               [33mclass[31m=[32m"title"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1852345Z             [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1852605Z               [0mViệc B[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1852915Z             [36m</span>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1853211Z           [36m</label>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1853473Z           [36m<button[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1853775Z             [33mclass[31m=[32m"delete"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1854116Z             [33mtype[31m=[32m"button"[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1854440Z           [36m>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1854686Z             [0mXóa[0m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1854983Z           [36m</button>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1855245Z         [36m</li>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1855479Z       [36m</ul>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1855788Z     [36m</main>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1856027Z   [36m</div>[31m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1856286Z [36m</body>[31m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1856843Z [90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1857745Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1858344Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1858942Z [90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1859426Z [36m [2m❯[22m src/App.test.jsx:[2m92:17[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1860039Z     [90m 90|[39m   [34mexpect[39m(screen[33m.[39m[34mqueryByText[39m([32m'Việc A'[39m))[33m.[39mnot[33m.[39m[34mtoBeInTheDocument[39m()
+unit-and-build	Run npm test	2026-12-10T13:27:12.1860825Z     [90m 91|[39m   [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m'Việc B'[39m))[33m.[39m[34mtoBeInTheDocument[39m()
+unit-and-build	Run npm test	2026-12-10T13:27:12.1861534Z     [90m 92|[39m   [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m'Còn 2 việc'[39m))[33m.[39m[34mtoBeInTheDocument[39m()
+unit-and-build	Run npm test	2026-12-10T13:27:12.1862047Z     [90m   |[39m                 [31m^[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1862340Z     [90m 93|[39m })
+unit-and-build	Run npm test	2026-12-10T13:27:12.1862597Z     [90m 94|[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1862832Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1863078Z [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1863247Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1863286Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1863657Z [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1864287Z [2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m33 passed[39m[22m[90m (36)[39m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1864712Z [2m   Start at [22m 13:27:11
+unit-and-build	Run npm test	2026-12-10T13:27:12.1865241Z [2m   Duration [22m 1.08s[2m (environment 47%, tests 35%, transform 8%, setup 6%, import 4%, worker 1%)[22m
+unit-and-build	Run npm test	2026-12-10T13:27:12.1865565Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1865570Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1889221Z ##[error]TestingLibraryElementError: Unable to find an element with the text: Còn 2 việc. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	Ignored nodes: comments, script, style
+unit-and-build	Run npm test	<body>
+unit-and-build	Run npm test	  <div>
+unit-and-build	Run npm test	    <main
+unit-and-build	Run npm test	      class="app"
+unit-and-build	Run npm test	    >
+unit-and-build	Run npm test	      <h1>
+unit-and-build	Run npm test	        Việc cần làm
+unit-and-build	Run npm test	      </h1>
+unit-and-build	Run npm test	      <form
+unit-and-build	Run npm test	        class="add-form"
+unit-and-build	Run npm test	        novalidate=""
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <label
+unit-and-build	Run npm test	          for="task-title"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Tên công việc
+unit-and-build	Run npm test	        </label>
+unit-and-build	Run npm test	        <div
+unit-and-build	Run npm test	          class="add-row"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          <input
+unit-and-build	Run npm test	            autocomplete="off"
+unit-and-build	Run npm test	            id="task-title"
+unit-and-build	Run npm test	            name="title"
+unit-and-build	Run npm test	            placeholder="Ví dụ: Nộp báo cáo"
+unit-and-build	Run npm test	            value=""
+unit-and-build	Run npm test	          />
+unit-and-build	Run npm test	          <button
+unit-and-build	Run npm test	            type="submit"
+unit-and-build	Run npm test	          >
+unit-and-build	Run npm test	            Thêm
+unit-and-build	Run npm test	          </button>
+unit-and-build	Run npm test	        </div>
+unit-and-build	Run npm test	      </form>
+unit-and-build	Run npm test	      <p
+unit-and-build	Run npm test	        aria-live="polite"
+unit-and-build	Run npm test	        class="count"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        Còn 
+unit-and-build	Run npm test	        1
+unit-and-build	Run npm test	         việc
+unit-and-build	Run npm test	      </p>
+unit-and-build	Run npm test	      <div
+unit-and-build	Run npm test	        aria-label="Lọc công việc"
+unit-and-build	Run npm test	        class="filters"
+unit-and-build	Run npm test	        role="group"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="true"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Tất cả
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="false"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Chưa xong
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="false"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Đã xong
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	      </div>
+unit-and-build	Run npm test	      <ul
+unit-and-build	Run npm test	        class="list"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <li
+unit-and-build	Run npm test	          class=""
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          <label
+unit-and-build	Run npm test	            class="row"
+unit-and-build	Run npm test	          >
+unit-and-build	Run npm test	            <input
+unit-and-build	Run npm test	              aria-label="Mua sữa"
+unit-and-build	Run npm test	              type="checkbox"
+unit-and-build	Run npm test	            />
+unit-and-build	Run npm test	            <span
+unit-and-build	Run npm test	              class="title"
+unit-and-build	Run npm test	            >
+unit-and-build	Run npm test	              Mua sữa
+unit-and-build	Run npm test	            </span>
+unit-and-build	Run npm test	          </label>
+unit-and-build	Run npm test	          <button
+unit-and-build	Run npm test	            class="delete"
+unit-and-build	Run npm test	            type="button"
+unit-and-build	Run npm test	          >
+unit-and-build	Run npm test	            Xóa
+unit-and-build	Run npm test	          </button>
+unit-and-build	Run npm test	        </li>
+unit-and-build	Run npm test	      </ul>
+unit-and-build	Run npm test	    </main>
+unit-and-build	Run npm test	  </div>
+unit-and-build	Run npm test	</body>
+unit-and-build	Run npm test	 ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+unit-and-build	Run npm test	 ❯ src/App.test.jsx:14:17
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	2026-12-10T13:27:12.1903502Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1915637Z ##[error]TestingLibraryElementError: Unable to find an element with the text: Còn 2 việc. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	Ignored nodes: comments, script, style
+unit-and-build	Run npm test	<body>
+unit-and-build	Run npm test	  <div>
+unit-and-build	Run npm test	    <main
+unit-and-build	Run npm test	      class="app"
+unit-and-build	Run npm test	    >
+unit-and-build	Run npm test	      <h1>
+unit-and-build	Run npm test	        Việc cần làm
+unit-and-build	Run npm test	      </h1>
+unit-and-build	Run npm test	      <form
+unit-and-build	Run npm test	        class="add-form"
+unit-and-build	Run npm test	        novalidate=""
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <label
+unit-and-build	Run npm test	          for="task-title"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Tên công việc
+unit-and-build	Run npm test	        </label>
+unit-and-build	Run npm test	        <div
+unit-and-build	Run npm test	          class="add-row"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          <input
+unit-and-build	Run npm test	            autocomplete="off"
+unit-and-build	Run npm test	            id="task-title"
+unit-and-build	Run npm test	            name="title"
+unit-and-build	Run npm test	            placeholder="Ví dụ: Nộp báo cáo"
+unit-and-build	Run npm test	            value=""
+unit-and-build	Run npm test	          />
+unit-and-build	Run npm test	          <button
+unit-and-build	Run npm test	            type="submit"
+unit-and-build	Run npm test	          >
+unit-and-build	Run npm test	            Thêm
+unit-and-build	Run npm test	          </button>
+unit-and-build	Run npm test	        </div>
+unit-and-build	Run npm test	      </form>
+unit-and-build	Run npm test	      <p
+unit-and-build	Run npm test	        aria-live="polite"
+unit-and-build	Run npm test	        class="count"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        Còn 
+unit-and-build	Run npm test	        1
+unit-and-build	Run npm test	         việc
+unit-and-build	Run npm test	      </p>
+unit-and-build	Run npm test	      <div
+unit-and-build	Run npm test	        aria-label="Lọc công việc"
+unit-and-build	Run npm test	        class="filters"
+unit-and-build	Run npm test	        role="group"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="false"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Tất cả
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="false"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Chưa xong
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="true"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Đã xong
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	      </div>
+unit-and-build	Run npm test	      <p
+unit-and-build	Run npm test	        class="empty"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        Không có việc nào khớp bộ lọc.
+unit-and-build	Run npm test	      </p>
+unit-and-build	Run npm test	    </main>
+unit-and-build	Run npm test	  </div>
+unit-and-build	Run npm test	</body>
+unit-and-build	Run npm test	 ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+unit-and-build	Run npm test	 ❯ src/App.test.jsx:73:17
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	2026-12-10T13:27:12.1921800Z 
+unit-and-build	Run npm test	2026-12-10T13:27:12.1935154Z ##[error]TestingLibraryElementError: Unable to find an element with the text: Còn 2 việc. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	Ignored nodes: comments, script, style
+unit-and-build	Run npm test	<body>
+unit-and-build	Run npm test	  <div>
+unit-and-build	Run npm test	    <main
+unit-and-build	Run npm test	      class="app"
+unit-and-build	Run npm test	    >
+unit-and-build	Run npm test	      <h1>
+unit-and-build	Run npm test	        Việc cần làm
+unit-and-build	Run npm test	      </h1>
+unit-and-build	Run npm test	      <form
+unit-and-build	Run npm test	        class="add-form"
+unit-and-build	Run npm test	        novalidate=""
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <label
+unit-and-build	Run npm test	          for="task-title"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Tên công việc
+unit-and-build	Run npm test	        </label>
+unit-and-build	Run npm test	        <div
+unit-and-build	Run npm test	          class="add-row"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          <input
+unit-and-build	Run npm test	            autocomplete="off"
+unit-and-build	Run npm test	            id="task-title"
+unit-and-build	Run npm test	            name="title"
+unit-and-build	Run npm test	            placeholder="Ví dụ: Nộp báo cáo"
+unit-and-build	Run npm test	            value=""
+unit-and-build	Run npm test	          />
+unit-and-build	Run npm test	          <button
+unit-and-build	Run npm test	            type="submit"
+unit-and-build	Run npm test	          >
+unit-and-build	Run npm test	            Thêm
+unit-and-build	Run npm test	          </button>
+unit-and-build	Run npm test	        </div>
+unit-and-build	Run npm test	      </form>
+unit-and-build	Run npm test	      <p
+unit-and-build	Run npm test	        aria-live="polite"
+unit-and-build	Run npm test	        class="count"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        Còn 
+unit-and-build	Run npm test	        1
+unit-and-build	Run npm test	         việc
+unit-and-build	Run npm test	      </p>
+unit-and-build	Run npm test	      <div
+unit-and-build	Run npm test	        aria-label="Lọc công việc"
+unit-and-build	Run npm test	        class="filters"
+unit-and-build	Run npm test	        role="group"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="true"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Tất cả
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="false"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Chưa xong
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	        <button
+unit-and-build	Run npm test	          aria-pressed="false"
+unit-and-build	Run npm test	          type="button"
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          Đã xong
+unit-and-build	Run npm test	        </button>
+unit-and-build	Run npm test	      </div>
+unit-and-build	Run npm test	      <ul
+unit-and-build	Run npm test	        class="list"
+unit-and-build	Run npm test	      >
+unit-and-build	Run npm test	        <li
+unit-and-build	Run npm test	          class=""
+unit-and-build	Run npm test	        >
+unit-and-build	Run npm test	          <label
+unit-and-build	Run npm test	            class="row"
+unit-and-build	Run npm test	          >
+unit-and-build	Run npm test	            <input
+unit-and-build	Run npm test	              aria-label="Việc B"
+unit-and-build	Run npm test	              type="checkbox"
+unit-and-build	Run npm test	            />
+unit-and-build	Run npm test	            <span
+unit-and-build	Run npm test	              class="title"
+unit-and-build	Run npm test	            >
+unit-and-build	Run npm test	              Việc B
+unit-and-build	Run npm test	            </span>
+unit-and-build	Run npm test	          </label>
+unit-and-build	Run npm test	          <button
+unit-and-build	Run npm test	            class="delete"
+unit-and-build	Run npm test	            type="button"
+unit-and-build	Run npm test	          >
+unit-and-build	Run npm test	            Xóa
+unit-and-build	Run npm test	          </button>
+unit-and-build	Run npm test	        </li>
+unit-and-build	Run npm test	      </ul>
+unit-and-build	Run npm test	    </main>
+unit-and-build	Run npm test	  </div>
+unit-and-build	Run npm test	</body>
+unit-and-build	Run npm test	 ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+unit-and-build	Run npm test	 ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+unit-and-build	Run npm test	 ❯ src/App.test.jsx:92:17
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	
+unit-and-build	Run npm test	2026-12-10T13:27:12.2039957Z ##[error]Process completed with exit code 1.

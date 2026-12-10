@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /home/pckien/UIT_Courses/IE104/Deploy_23520804
+
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  20:32:06
+   Duration  2.75s (environment 51%, tests 35%, setup 8%, import 4%, transform 1%, worker 1%)
+

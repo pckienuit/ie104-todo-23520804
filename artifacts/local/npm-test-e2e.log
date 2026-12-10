@@ -1,0 +1,8 @@
+
+Running 3 tests using 3 workers
+
+  ✓  3 e2e/todo.spec.js:3:1 › thêm rồi hoàn thành một việc (377ms)
+  ✓  2 e2e/luu-tru.spec.js:3:1 › tải lại trang vẫn còn danh sách và trạng thái hoàn thành (654ms)
+  ✓  1 e2e/loc.spec.js:3:1 › lọc việc chưa xong và đã xong (666ms)
+
+  3 passed (3.8s)
