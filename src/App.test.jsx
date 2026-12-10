@@ -327,6 +327,66 @@ it('thao tác từ DOM cũ ngay sau sự kiện storage không ghi đè bản m�
   ])
 })
 
+it('checkbox DOM cũ đặt đúng trạng thái tab khác vừa đổi, không hoàn tác', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc A')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+
+  const [saved] = JSON.parse(localStorage.getItem(STORAGE_KEY))
+  const remote = JSON.stringify([{ ...saved, done: true }])
+  localStorage.setItem(STORAGE_KEY, remote)
+
+  // Listener đăng ký sau listener của app: bấm checkbox A khi DOM còn bỏ chọn,
+  // trước khi React render lại từ sự kiện storage.
+  const staleClick = () => screen.getByRole('checkbox', { name: 'Việc A' }).click()
+  window.addEventListener('storage', staleClick)
+  act(() => {
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: STORAGE_KEY,
+        newValue: remote,
+        storageArea: localStorage,
+      }),
+    )
+  })
+  window.removeEventListener('storage', staleClick)
+
+  expect(screen.getByRole('checkbox', { name: 'Việc A' })).toBeChecked()
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY))[0].done).toBe(true)
+})
+
+it('sự kiện sessionStorage không thay cảnh báo chưa lưu của localStorage', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('full', 'QuotaExceededError')
+  })
+  try {
+    await user.type(screen.getByLabelText('Tên công việc'), 'Nháp khi hết chỗ')
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  } finally {
+    setItem.mockRestore()
+  }
+  expect(screen.getByRole('alert')).toHaveTextContent(/Chưa lưu được/)
+
+  act(() => {
+    window.dispatchEvent(
+      new StorageEvent('storage', { key: null, newValue: null, storageArea: sessionStorage }),
+    )
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: STORAGE_KEY,
+        newValue: 'từ session',
+        storageArea: sessionStorage,
+      }),
+    )
+  })
+
+  expect(screen.getByRole('alert')).toHaveTextContent(/Chưa lưu được/)
+  expect(screen.getByText('Nháp khi hết chỗ')).toBeInTheDocument()
+})
+
 it('tab khác gọi localStorage.clear() thì danh sách trống theo, không giữ hàng cũ', () => {
   seedTasks([{ id: 't1', title: 'Việc cũ', done: false }])
   render(<App />)

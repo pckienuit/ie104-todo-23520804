@@ -31,6 +31,15 @@ function isReadOnly(state) {
   return READ_ONLY_STATES.includes(state)
 }
 
+function isLocalStorageEvent(event) {
+  if (!event.storageArea) return true
+  try {
+    return event.storageArea === localStorage
+  } catch {
+    return true
+  }
+}
+
 function loadNotice({ state, dropped }) {
   if (state === 'corrupt') {
     const droppedPart = dropped > 0 ? ` (bỏ qua ${dropped} mục không đọc được)` : ''
@@ -67,6 +76,9 @@ export default function App() {
 
   useEffect(() => {
     function handleStorage(event) {
+      // sessionStorage của iframe cùng origin có thể phát sự kiện trùng khóa
+      // "todos" hoặc key null; không được thay cảnh báo chưa lưu của localStorage.
+      if (!isLocalStorageEvent(event)) return
       // key === null là localStorage.clear() ở tab khác: cũng làm đổi khóa "todos".
       if (event.key !== STORAGE_KEY && event.key !== null) return
       if (hasUnsaved.current) {
@@ -140,10 +152,12 @@ export default function App() {
     }
   }
 
-  function handleToggle(task) {
-    const leavesView = filter === 'active' ? !task.done : task.done
+  function handleToggle(task, done) {
+    // Dùng trạng thái checkbox yêu cầu thay vì đảo trạng thái trong snapshot:
+    // DOM cũ có thể lệch một nhịp so với listener storage.
+    const leavesView = filter === 'active' ? done : !done
     if (filter !== 'all' && leavesView) wantsFocus.current = true
-    commit((list) => toggleTask(list, task.id))
+    commit((list) => toggleTask(list, task.id, done))
   }
 
   function handleDelete(id) {
@@ -217,7 +231,7 @@ export default function App() {
                   type="checkbox"
                   aria-label={task.title}
                   checked={task.done}
-                  onChange={() => handleToggle(task)}
+                  onChange={(event) => handleToggle(task, event.target.checked)}
                 />
                 <span className="title">{task.title}</span>
               </label>

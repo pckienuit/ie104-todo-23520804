@@ -6,13 +6,17 @@
 export const TITLE_MIN = 1
 export const TITLE_MAX = 100
 
-let seq = 0
-
 function newId() {
-  const uuid = globalThis.crypto?.randomUUID?.()
+  const crypto = globalThis.crypto
+  const uuid = crypto?.randomUUID?.()
   if (uuid) return uuid
-  seq += 1
-  return `t${Date.now().toString(36)}${seq}`
+  if (typeof crypto?.getRandomValues !== 'function') {
+    throw new Error(
+      'Trình duyệt không hỗ trợ tạo mã nhận diện an toàn. Hãy cập nhật trình duyệt lên bản mới hơn rồi thử lại.',
+    )
+  }
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
 /**
@@ -29,12 +33,16 @@ export function createTask(title) {
 }
 
 /**
- * Đảo trạng thái hoàn thành của công việc có id tương ứng.
+ * Đặt trạng thái hoàn thành của công việc có id tương ứng.
+ * Truyền `done` để đặt đúng trạng thái đích; bỏ trống thì đảo trạng thái hiện tại.
  * @param {Array<{ id: string, title: string, done: boolean }>} tasks
  * @param {string} id
+ * @param {boolean} [done]
  */
-export function toggleTask(tasks, id) {
-  return tasks.map((task) => (task.id === id ? { ...task, done: !task.done } : task))
+export function toggleTask(tasks, id, done) {
+  return tasks.map((task) =>
+    task.id === id ? { ...task, done: typeof done === 'boolean' ? done : !task.done } : task,
+  )
 }
 
 /**

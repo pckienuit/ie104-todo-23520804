@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import {
   createTask,
   toggleTask,
@@ -46,6 +46,41 @@ describe('createTask', () => {
     const ids = new Set(Array.from({ length: 50 }, () => createTask('Việc').id))
     expect(ids.size).toBe(50)
   })
+
+  it('hai tab thiếu randomUUID vẫn tạo id khác nhau khi cùng thời điểm', async () => {
+    let fill = 0
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1770000000000)
+    vi.stubGlobal('crypto', {
+      getRandomValues(bytes) {
+        fill += 1
+        bytes.fill(fill)
+        return bytes
+      },
+    })
+    try {
+      vi.resetModules()
+      const tabA = await import('./todo')
+      vi.resetModules()
+      const tabB = await import('./todo')
+      expect(tabA.createTask('Việc A').id).not.toBe(tabB.createTask('Việc B').id)
+    } finally {
+      now.mockRestore()
+      vi.unstubAllGlobals()
+      vi.resetModules()
+    }
+  })
+
+  it('báo lỗi rõ khi trình duyệt không có nguồn ngẫu nhiên an toàn', async () => {
+    vi.stubGlobal('crypto', {})
+    try {
+      vi.resetModules()
+      const { createTask: create } = await import('./todo')
+      expect(() => create('Việc A')).toThrow(/mã nhận diện an toàn/)
+    } finally {
+      vi.unstubAllGlobals()
+      vi.resetModules()
+    }
+  })
 })
 
 describe('toggleTask', () => {
@@ -69,6 +104,12 @@ describe('toggleTask', () => {
     const tasks = [task]
     toggleTask(tasks, task.id)
     expect(tasks[0].done).toBe(false)
+  })
+
+  it('đặt trạng thái đích rõ ràng thay vì đảo trạng thái hiện tại', () => {
+    const task = { ...createTask('Việc A'), done: true }
+    expect(toggleTask([task], task.id, true)[0].done).toBe(true)
+    expect(toggleTask([task], task.id, false)[0].done).toBe(false)
   })
 })
 
