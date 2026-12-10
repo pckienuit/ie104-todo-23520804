@@ -1,9 +1,14 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { it, expect, beforeEach } from 'vitest'
+import { it, expect, beforeEach, vi } from 'vitest'
 import App from './App'
+import { STORAGE_KEY } from './lib/todo'
 
 beforeEach(() => localStorage.clear())
+
+function seedTasks(tasks) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+}
 
 it('thêm việc mới và cập nhật bộ đếm', async () => {
   const user = userEvent.setup()
@@ -117,4 +122,140 @@ it('giữ danh sách sau khi ứng dụng được gắn lại từ đầu', asy
   expect(screen.getByText('Tưới cây')).toBeInTheDocument()
   expect(screen.getByRole('checkbox', { name: 'Tưới cây' })).toBeChecked()
   expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+})
+
+it('dữ liệu hỏng: báo lỗi, không ghi đè bản gốc và không làm trắng trang', async () => {
+  const raw = '{hỏng'
+  seedTasks([])
+  localStorage.setItem(STORAGE_KEY, raw)
+  render(<App />)
+  expect(screen.getByRole('alert')).toHaveTextContent(/Dữ liệu đã lưu bị hỏng/)
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+})
+
+it('mảng có phần tử null: giữ việc đọc được và không tự ghi đè', () => {
+  const raw = JSON.stringify([{ id: 't1', title: 'Việc còn đọc được', done: false }, null])
+  localStorage.setItem(STORAGE_KEY, raw)
+  render(<App />)
+  expect(screen.getByText('Việc còn đọc được')).toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByRole('alert')).toHaveTextContent(/bỏ qua 1 mục/)
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+})
+
+it('dữ liệu hỏng: thêm việc trong tab vẫn không ghi đè bản gốc', async () => {
+  const user = userEvent.setup()
+  const raw = '{hỏng'
+  localStorage.setItem(STORAGE_KEY, raw)
+  render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc mới')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+
+  expect(screen.getByText('Việc mới')).toBeInTheDocument()
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+  expect(screen.getByRole('alert')).toHaveTextContent(/không được lưu/)
+})
+
+it('ghi thất bại: cảnh báo chưa lưu thay vì giả vờ đã lưu', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('full', 'QuotaExceededError')
+  })
+  try {
+    await user.type(screen.getByLabelText('Tên công việc'), 'Việc A')
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+    expect(screen.getByText('Việc A')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent(/Chưa lưu được/)
+    expect(screen.getByRole('alert')).toHaveTextContent(/hết dung lượng/)
+  } finally {
+    setItem.mockRestore()
+  }
+})
+
+it('tab khác đã ghi thì không ghi đè, báo xung đột', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const otherTab = JSON.stringify([{ id: 'o1', title: 'Việc thẻ B', done: false }])
+  localStorage.setItem(STORAGE_KEY, otherTab)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc thẻ A')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(otherTab)
+  expect(screen.getByRole('alert')).toHaveTextContent(/Tab khác/)
+  expect(screen.getByText('Việc thẻ A')).toBeInTheDocument()
+})
+
+it('nhận thay đổi từ tab khác khi chưa có thay đổi chưa lưu', () => {
+  render(<App />)
+  const next = JSON.stringify([{ id: 'o1', title: 'Từ tab khác', done: false }])
+  act(() => {
+    localStorage.setItem(STORAGE_KEY, next)
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: next }))
+  })
+  expect(screen.getByText('Từ tab khác')).toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})
+
+it('không tự bỏ thay đổi chưa lưu khi tab khác ghi', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('full', 'QuotaExceededError')
+  })
+  try {
+    await user.type(screen.getByLabelText('Tên công việc'), 'Việc chưa lưu')
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  } finally {
+    setItem.mockRestore()
+  }
+
+  const next = JSON.stringify([{ id: 'o1', title: 'Việc thẻ khác', done: false }])
+  act(() => {
+    localStorage.setItem(STORAGE_KEY, next)
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: next }))
+  })
+
+  expect(screen.getByText('Việc chưa lưu')).toBeInTheDocument()
+  expect(screen.getByRole('alert')).toHaveTextContent(/Tab khác/)
+})
+
+it('sau khi xóa, focus sang việc còn lại thay vì body', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  for (const name of ['Việc A', 'Việc B']) {
+    await user.type(screen.getByLabelText('Tên công việc'), name)
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  }
+
+  await user.click(screen.getAllByRole('button', { name: 'Xóa' })[0])
+
+  expect(screen.getByRole('checkbox', { name: 'Việc B' })).toHaveFocus()
+})
+
+it('xóa việc cuối cùng thì focus về ô nhập', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await user.type(screen.getByLabelText('Tên công việc'), 'Việc duy nhất')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+
+  await user.click(screen.getByRole('button', { name: 'Xóa' }))
+
+  expect(screen.getByLabelText('Tên công việc')).toHaveFocus()
+})
+
+it('hoàn thành việc trong bộ lọc Chưa xong thì focus sang việc kế tiếp', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  for (const name of ['Việc A', 'Việc B']) {
+    await user.type(screen.getByLabelText('Tên công việc'), name)
+    await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  }
+  await user.click(screen.getByRole('button', { name: 'Chưa xong' }))
+  await user.click(screen.getByRole('checkbox', { name: 'Việc A' }))
+
+  expect(screen.getByRole('checkbox', { name: 'Việc B' })).toHaveFocus()
 })

@@ -1,9 +1,63 @@
 
+> ie104-todo-23520804@1.0.0 test
+> vitest run --reporter=verbose
+
+
  RUN  v5.1.2 /home/pckien/UIT_Courses/IE104/Deploy_23520804
 
+ ✓ src/lib/todo.test.js > createTask > từ chối tên rỗng 5ms
+ ✓ src/lib/todo.test.js > createTask > từ chối tên chỉ có khoảng trắng 1ms
+ ✓ src/lib/todo.test.js > createTask > bỏ khoảng trắng hai đầu tên 1ms
+ ✓ src/lib/todo.test.js > createTask > chấp nhận tên đúng 1 ký tự 2ms
+ ✓ src/lib/todo.test.js > createTask > chấp nhận tên đúng 100 ký tự 1ms
+ ✓ src/lib/todo.test.js > createTask > từ chối tên 101 ký tự 1ms
+ ✓ src/lib/todo.test.js > createTask > tạo việc ở trạng thái chưa xong với id riêng 2ms
+ ✓ src/lib/todo.test.js > toggleTask > đánh dấu hoàn thành rồi bỏ hoàn thành 1ms
+ ✓ src/lib/todo.test.js > toggleTask > giữ nguyên danh sách khi id không tồn tại 1ms
+ ✓ src/lib/todo.test.js > toggleTask > không sửa mảng gốc 1ms
+ ✓ src/lib/todo.test.js > countRemaining > trả về 0 với danh sách rỗng 0ms
+ ✓ src/lib/todo.test.js > countRemaining > đếm đúng số việc chưa xong trong danh sách trộn 0ms
+ ✓ src/lib/todo.test.js > countRemaining > trả về 0 khi mọi việc đã xong 0ms
+ ✓ src/lib/todo.test.js > filterTasks > trả về toàn bộ danh sách với bộ lọc all 0ms
+ ✓ src/lib/todo.test.js > filterTasks > chỉ trả về việc chưa xong với bộ lọc active 0ms
+ ✓ src/lib/todo.test.js > filterTasks > chỉ trả về việc đã xong với bộ lọc done 0ms
+ ✓ src/lib/todo.test.js > filterTasks > trả về danh sách rỗng khi không việc nào khớp 0ms
+ ✓ src/lib/todo.test.js > filterTasks > không sửa mảng gốc 0ms
+ ✓ src/lib/todo.test.js > removeTask > bỏ đúng công việc theo id 0ms
+ ✓ src/lib/todo.test.js > removeTask > giữ nguyên danh sách khi id không tồn tại 0ms
+ ✓ src/lib/todo.test.js > removeTask > danh sách rỗng vẫn trả về mảng rỗng 0ms
+ ✓ src/lib/todo.test.js > removeTask > không sửa mảng gốc 0ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > lưu rồi đọc lại đúng danh sách 2ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > chưa có dữ liệu thì báo missing, không phải dữ liệu hỏng 0ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > JSON sai cú pháp: báo corrupt và giữ nguyên bản gốc 1ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > dữ liệu không phải mảng thì báo corrupt 0ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > giữ nguyên trạng thái hoàn thành khi đọc lại 0ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > bỏ phần tử null, giữ việc hợp lệ và báo corrupt 0ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > loại phần tử sai kiểu id/title/done thay vì hiển thị sai 0ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > phân biệt localStorage không truy cập được với dữ liệu hỏng 1ms
+ ✓ src/lib/todo.test.js > loadTasks và saveTasks > saveTasks trả lỗi thay vì ném khi hết dung lượng 1ms
+ ✓ src/App.test.jsx > thêm việc mới và cập nhật bộ đếm 289ms
+ ✓ src/App.test.jsx > báo lỗi và không thêm khi tên chỉ có khoảng trắng 60ms
+ ✓ src/App.test.jsx > đánh dấu hoàn thành bằng checkbox mang tên việc 118ms
+ ✓ src/App.test.jsx > hiện trạng thái rỗng khi chưa có việc 7ms
+ ✓ src/App.test.jsx > lọc việc chưa xong và đã xong bằng ba nút lọc 221ms
+ ✓ src/App.test.jsx > báo không khớp bộ lọc khi bộ lọc đang chọn không có việc nào 89ms
+ ✓ src/App.test.jsx > xóa việc bằng nút Xóa và cập nhật bộ đếm 112ms
+ ✓ src/App.test.jsx > xóa việc cuối cùng thì hiện lại trạng thái rỗng 81ms
+ ✓ src/App.test.jsx > giữ danh sách sau khi ứng dụng được gắn lại từ đầu 69ms
+ ✓ src/App.test.jsx > dữ liệu hỏng: báo lỗi, không ghi đè bản gốc và không làm trắng trang 5ms
+ ✓ src/App.test.jsx > mảng có phần tử null: giữ việc đọc được và không tự ghi đè 7ms
+ ✓ src/App.test.jsx > dữ liệu hỏng: thêm việc trong tab vẫn không ghi đè bản gốc 52ms
+ ✓ src/App.test.jsx > ghi thất bại: cảnh báo chưa lưu thay vì giả vờ đã lưu 52ms
+ ✓ src/App.test.jsx > tab khác đã ghi thì không ghi đè, báo xung đột 60ms
+ ✓ src/App.test.jsx > nhận thay đổi từ tab khác khi chưa có thay đổi chưa lưu 8ms
+ ✓ src/App.test.jsx > không tự bỏ thay đổi chưa lưu khi tab khác ghi 70ms
+ ✓ src/App.test.jsx > sau khi xóa, focus sang việc còn lại thay vì body 99ms
+ ✓ src/App.test.jsx > xóa việc cuối cùng thì focus về ô nhập 81ms
+ ✓ src/App.test.jsx > hoàn thành việc trong bộ lọc Chưa xong thì focus sang việc kế tiếp 117ms
 
  Test Files  2 passed (2)
-      Tests  36 passed (36)
-   Start at  20:32:06
-   Duration  2.75s (environment 51%, tests 35%, setup 8%, import 4%, transform 1%, worker 1%)
+      Tests  50 passed (50)
+   Start at  21:14:19
+   Duration  3.23s (environment 45%, tests 41%, setup 7%, import 5%, transform 1%, worker 1%)
 

@@ -7,7 +7,7 @@
 | Họ tên | Phan Chí Kiên |
 | MSSV | 23520804 |
 | Repo GitHub | https://github.com/pckienuit/ie104-todo-23520804 (public) |
-| Website production | Chưa có, xem mục "Phần 4" bên dưới (đang chờ đăng nhập Vercel) |
+| Website production | Chưa gắn vào báo cáo này, xem mục "Phần 4" bên dưới |
 | Ứng dụng | Todo Vite + React 19, dữ liệu trong localStorage khóa `todos` |
 | Phạm vi làm | Phần bắt buộc 1-4. Không làm mở rộng A/B (Firebase) |
 
@@ -17,17 +17,46 @@ Chức năng theo bảng F1-F6 của đề: thêm việc (F1), đánh dấu hoà
 
 | Mức | Thư mục | Số test | Nội dung |
 | --- | --- | --- | --- |
-| Unit | `src/lib/todo.test.js` | 27 | `createTask` (biên 0/1/100/101 ký tự), `toggleTask`, `countRemaining`, `filterTasks`, `removeTask`, `loadTasks`/`saveTasks` |
-| Giao diện | `src/App.test.jsx` | 9 | Thêm, lỗi tên sai, hoàn thành, trạng thái rỗng, lọc, xóa, đọc lại từ localStorage |
-| E2E | `e2e/*.spec.js` | 3 | `todo.spec.js` (thêm, hoàn thành), `loc.spec.js` (lọc), `luu-tru.spec.js` (tải lại trang vẫn còn dữ liệu) |
+| Unit | `src/lib/todo.test.js` | 31 | `createTask` (biên 0/1/100/101 ký tự UTF-16), `toggleTask`, `countRemaining`, `filterTasks`, `removeTask`, `loadTasks`/`saveTasks` (phân biệt `missing`/`corrupt`/`inaccessible`, lọc phần tử `null` hoặc sai kiểu `id`/`title`/`done`, giữ nguyên bản gốc không ghi đè, cảnh báo khi ghi lỗi) |
+| Giao diện | `src/App.test.jsx` | 19 | Thêm, lỗi tên sai, hoàn thành, trạng thái rỗng, lọc, xóa, đọc lại từ localStorage, giữ nguyên dữ liệu hỏng không tự ghi đè, cảnh báo lưu thất bại, kiểm tra xung đột đa tab và đồng bộ sự kiện `storage`, giữ focus bàn phím sau khi xóa hoặc hoàn thành trong bộ lọc |
+| E2E | `e2e/*.spec.js` | 7 | `todo.spec.js` (1), `loc.spec.js` (1), `luu-tru.spec.js` (1), `da-tab.spec.js` (1: hai tab cùng mở không ghi đè mất việc của nhau), `giao-dien.spec.js` (3: tương phản viền control >= 3:1 và placeholder >= 4,5:1, focus sau xóa, focus sau hoàn thành trong `Chưa xong`) |
 
-Kết quả chạy thật trên máy:
+Kết quả chạy thật trên máy (Node `v24.24.0`, khớp `engines: 24.x`):
 
-- `npm test`: 36 test pass, 2 file.
-- `npm run test:e2e`: 3 test pass (Chromium thật do Playwright tự build và preview).
-- `npm run build`: thành công, `dist/assets/index-*.js` 221.57 kB.
+- `npm test`: 50 test pass, 2 file (31 unit + 19 giao diện).
+- `npm run test:e2e`: 7 test pass, 5 file (Playwright tự build và preview, chạy trên Chromium thật).
+- `npm run build`: thành công, `dist/assets/index-BNXq3_m0.js` 224.46 kB (gzip 70.63 kB), CSS 2.92 kB.
 
-Ảnh: `docs/images/01-npm-test.png`, `docs/images/02-npm-test-e2e.png`, giao diện thật ở `06-ui-desktop.png` (1280x800), `07-ui-mobile.png` (390x844), trạng thái lỗi `08-ui-loi.png`, bộ lọc không khớp `09-ui-loc-rong.png`.
+Cải tiến toàn vẹn lưu trữ, tương phản và điều hướng bàn phím sau audit:
+
+- Lưu trữ (`src/lib/todo.js`, `src/App.jsx`): tách rõ trạng thái `missing`, `ok`, `corrupt`, `inaccessible`; kiểm tra từng phần tử (`id` chuỗi khác rỗng, `title` chuỗi không toàn khoảng trắng, `done` kiểu `boolean`); không tự ghi đè dữ liệu hỏng trong `localStorage` khóa `todos`; so sánh snapshot gốc trước khi ghi để phát hiện xung đột giữa hai tab và nghe sự kiện `storage` khi tab chưa có thay đổi chưa lưu; hiện cảnh báo tiếng Việt khi `setItem` thất bại (như `QuotaExceededError`).
+- Khả năng tiếp cận (`src/index.css`, `src/App.css`, `src/App.jsx`): dùng `--control-line: #767670` cho viền ô nhập, nút lọc và nút `Xóa` (tương phản 4,57:1 trên nền trắng, 4,19:1 trên nền trang `#f6f5f2`), placeholder dùng `--muted` `#63636b` (5,95:1 trên nền trắng); đưa focus về checkbox hàng còn lại hoặc ô nhập khi xóa hàng hay khi hoàn thành làm hàng rời bộ lọc `Chưa xong`/`Đã xong`. Giới hạn đã biết: `createTask` đếm độ dài bằng `.length` (đơn vị UTF-16), chưa tách theo grapheme cluster Unicode.
+
+Ảnh kết quả chạy lệnh (ảnh dựng từ file log trong `artifacts/local/`, **không phải** ảnh chụp cửa sổ terminal):
+
+![Kết quả chạy npm test dựng từ artifacts/local/npm-test.log](images/01-npm-test.png)
+
+![Kết quả chạy npm run test:e2e dựng từ artifacts/local/npm-test-e2e.log](images/02-npm-test-e2e.png)
+
+Ảnh chụp giao diện render thật trên Chromium:
+
+![Giao diện Todo ở trạng thái bình thường trên desktop 1280x800](images/14-ui-desktop-1280.png)
+
+![Giao diện Todo ở độ rộng mobile 390x844](images/15-ui-mobile-390.png)
+
+![Cảnh báo tiếng Việt khi localStorage có phần tử null mà không ghi đè dữ liệu gốc](images/16-ui-loi-luu-tru.png)
+
+![Vòng focus nằm trên checkbox hàng còn lại sau khi xóa bằng bàn phím](images/17-focus-sau-xoa.png)
+
+Ảnh đợt dựng trước đó (`06`–`09`, bản trước khi tăng tương phản viền/placeholder):
+
+![Giao diện desktop bản trước](images/06-ui-desktop.png)
+
+![Giao diện mobile bản trước](images/07-ui-mobile.png)
+
+![Trạng thái báo lỗi nhập tên công việc](images/08-ui-loi.png)
+
+![Trạng thái bộ lọc không khớp việc nào](images/09-ui-loc-rong.png)
 
 ## Phần 2: GitHub Actions
 
@@ -39,7 +68,7 @@ Workflow `.github/workflows/ci.yml`: chạy khi có `pull_request` và khi `push
 Kết quả thật:
 
 - Lần chạy đầu trên `main` (run 48553541761, commit 1413f24): cả hai job xanh, 1m52s.
-- PR thử CI đỏ (#4, nhánh `thu-loi`, run 48556374625): sửa kỳ vọng test từ `Còn 1 việc` thành `Còn 2 việc` trong `src/App.test.jsx`. Kết quả `unit-and-build` fail sau 13s, `e2e` bị skip vì `needs`, run kết luận Failure. Dòng log chỉ ra lỗi:
+- PR thử CI đỏ (#4, nhánh `thu-loi`, run 48556374625): sửa 3 kỳ vọng `Còn 1 việc` thành `Còn 2 việc` tại `src/App.test.jsx:14,73,92`. Kết quả `unit-and-build` fail sau 13s, `e2e` bị skip vì `needs`, run kết luận Failure: 3 fail / 33 pass trên 36 test. Dòng log chỉ ra lỗi:
 
 ```
 FAIL  src/App.test.jsx > thêm việc mới và cập nhật bộ đếm
@@ -47,13 +76,25 @@ TestingLibraryElementError: Unable to find an element with the text: Còn 2 vi�
      14|   expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 ```
 
-PR #4 đã đóng, không merge. Ảnh: `04-ci-xanh-main.png` (run xanh trên main), `05-actions-run-do.png` (run đỏ), `03-ci-do-log.png` (log lỗi).
+PR #4 đã đóng, không merge. Ảnh Actions xanh trên `main` và Actions đỏ là ảnh chụp giao diện GitHub:
 
-Ghi chú có thật: lần chạy CI của PR #2 (run 48555066900) job `e2e` fail ngay ở bước `npx playwright install --with-deps chromium` vì máy ảo Ubuntu 26.04 lúc đó không truy cập được kho gói của Ubuntu (`E: Unable to locate package fonts-unifont`), không phải lỗi code. Tôi bấm "Re-run failed jobs", lần chạy lại xanh (e2e 33s). Vì vậy PR #2 có hai lần chạy job e2e trong lịch sử Actions.
+![Actions xanh trên main](images/04-ci-xanh-main.png)
+
+![Trang tóm tắt Actions của run đỏ, không phải trang PR](images/05-actions-run-do.png)
+
+![Log lỗi CI dựng từ file artifacts/ci/run-thu-loi.log](images/03-ci-do-log.png)
+
+Chưa có ảnh chụp trang pull request #4 lúc còn mở với dấu đỏ trên tab Checks và nút merge bị khóa: PR đã đóng, tab Checks hiện tại không còn nút merge, và phiên trình duyệt dùng cho bài này không đăng nhập GitHub. Phần này ghi nhận là còn thiếu, không dựng lại bằng ảnh mô phỏng.
+
+Ghi chú có thật: lần chạy CI của PR #2 (run 48555066900) job `e2e` fail ngay ở bước `npx playwright install --with-deps chromium` với thông báo `E: Unable to locate package fonts-unifont` và các gói font khác. Log chỉ cho thấy repository gói của máy ảo không tìm thấy các gói đó; log không nêu nguyên nhân (kết nối mạng, trạng thái image hay nguồn gói), nên báo cáo không khẳng định nguyên nhân. Tôi bấm "Re-run failed jobs", lần chạy lại xanh (e2e 33s). Vì vậy PR #2 có hai lần chạy job e2e trong lịch sử Actions.
 
 ## Phần 3: pull request, bảo vệ nhánh main, merge
 
-Cấu hình bảo vệ `main` (đọc lại bằng `gh api repos/pckienuit/ie104-todo-23520804/branches/main/protection`, ảnh `10-branch-protection.png`, dữ liệu gốc `docs/evidence/branch-protection.json`):
+Cấu hình bảo vệ `main` đọc lại qua API (`gh api repos/pckienuit/ie104-todo-23520804/branches/main/protection`, dữ liệu gốc `docs/evidence/branch-protection.json`). Ảnh dưới đây là ảnh dựng từ JSON kết quả `gh api`, **không phải** ảnh chụp màn hình Settings trên web GitHub:
+
+![Kết quả JSON protection rule dựng từ gh api, không phải màn hình Settings web](images/10-branch-protection.png)
+
+Chưa có ảnh chụp trực tiếp trang `Settings -> Branches` trên web GitHub trong tài liệu này (cần trình duyệt đã đăng nhập tài khoản quản trị repo).
 
 | Thiết lập | Giá trị đọc lại |
 | --- | --- |
@@ -62,15 +103,17 @@ Cấu hình bảo vệ `main` (đọc lại bằng `gh api repos/pckienuit/ie104
 | Áp dụng cho cả admin | `enforce_admins.enabled: true` |
 | Force push / xóa nhánh | đều tắt |
 
-Ba pull request chức năng đã merge (mỗi cái một chức năng, một nhánh, code kèm test, CI xanh trước khi merge):
+Ba pull request chức năng ban đầu đã merge (mỗi cái một chức năng, một nhánh, code kèm test, CI xanh trước khi merge), và ba nhánh remote `feature/*` đã được xóa sau khi đối chiếu tip của từng nhánh khớp head PR và đã nằm trong lịch sử `main`:
 
 | PR | Nhánh | Nội dung | Merge commit | Thời điểm merge |
 | --- | --- | --- | --- | --- |
-| #1 | `feature/loc-cong-viec` | F4 lọc với `filterTasks` + 3 nút lọc, 5 unit + 2 giao diện | 177888e | 2026-12-10T13:16:18Z |
-| #2 | `feature/xoa-cong-viec` | F3 xóa với `removeTask` + nút `Xóa`, 4 unit + 2 giao diện | 0a1ca5d | 2026-12-10T13:23:38Z |
-| #3 | `feature/luu-tru` | F6 lưu localStorage khóa `todos` + 2 E2E mới, 5 unit + 1 giao diện | 80c7400 | 2026-12-10T13:26:26Z |
+| #1 | `feature/loc-cong-viec` (đã xóa) | F4 lọc với `filterTasks` + 3 nút lọc, 5 unit + 2 giao diện | 177888e | 2026-12-10T13:16:18Z |
+| #2 | `feature/xoa-cong-viec` (đã xóa) | F3 xóa với `removeTask` + nút `Xóa`, 4 unit + 2 giao diện | 0a1ca5d | 2026-12-10T13:23:38Z |
+| #3 | `feature/luu-tru` (đã xóa) | F6 lưu localStorage khóa `todos` + 2 E2E mới, 5 unit + 1 giao diện | 80c7400 | 2026-12-10T13:26:26Z |
 
-PR #4 (`thu-loi`) đóng, không merge. Ảnh danh sách PR: `13-danh-sach-pr.png`.
+Nhánh sửa lỗi sau audit (`fix/luu-tru-toan-ven`) cũng đi qua pull request, chờ CI xanh và merge vào `main`. PR #4 (`thu-loi`) đã đóng, không merge.
+
+![Danh sách pull request trên web GitHub sau khi đóng PR #4](images/13-danh-sach-pr.png)
 
 Thử merge PR #4 khi CI đỏ, GitHub chặn thật:
 
@@ -78,7 +121,9 @@ Thử merge PR #4 khi CI đỏ, GitHub chặn thật:
 X Pull request #4 is not mergeable: the base branch policy prohibits the merge.
 ```
 
-(`mergeStateStatus: BLOCKED` với `unit-and-build: FAILURE`). Ảnh `12-merge-bi-chan.png`.
+(`mergeStateStatus: BLOCKED` với `unit-and-build: FAILURE`). Ảnh dưới đây là ảnh dựng từ output CLI `artifacts/ci/merge-bi-chan.txt`, **không có** nút merge bị khóa trên giao diện web; ảnh chụp nút merge bị khóa trên web GitHub hiện còn thiếu.
+
+![Output CLI bị chặn merge dựng từ artifacts/ci/merge-bi-chan.txt](images/12-merge-bi-chan.png)
 
 Thử push thẳng lên `main` (commit tài liệu nhỏ, đã hủy commit này ngay sau khi chụp):
 
@@ -91,25 +136,19 @@ To https://github.com/pckienuit/ie104-todo-23520804.git
 error: failed to push some refs to 'https://github.com/pckienuit/ie104-todo-23520804.git'
 ```
 
-Ảnh `11-push-thang-bi-tu-choi.png`, nguyên văn trong `artifacts/ci/push-thang-main.txt`.
+![Output CLI bị từ chối push thẳng lên main dựng từ artifacts/ci/push-thang-main.txt](images/11-push-thang-bi-tu-choi.png)
 
 ## Phần 4: deploy Vercel
 
-Chưa hoàn thành, đang bị chặn ở bước đăng nhập Vercel. Trạng thái thật đã kiểm:
+Chưa hoàn thành trong phạm vi bản báo cáo hiện tại: chưa gắn link preview, link production và số đo thời gian từ lúc merge đến lúc production cập nhật.
 
-- Máy chưa có Vercel CLI (`vercel: command not found`), không có `~/.vercel`, không có `~/.config/vercel`, không có token Vercel trong biến môi trường.
-- Trình duyệt trên máy mở `https://vercel.com/dashboard` thì bị chuyển tới trang đăng nhập (`/login?next=%2Fdashboard`), tức chưa có phiên đăng nhập. Trình duyệt cũng chưa đăng nhập GitHub (trang GitHub hiện nút "Sign in"), nên không thể dùng "Continue with GitHub" mà không nhập tài khoản.
-- Vì vậy chưa có link preview và chưa có link production để đưa vào báo cáo, và cũng chưa đo được thời gian từ lúc merge đến lúc production cập nhật.
+Việc cần làm để hoàn tất Phần 4 và các ảnh còn thiếu:
 
-Việc còn lại, làm sau khi có phiên đăng nhập Vercel (gói Hobby, đăng nhập bằng GitHub):
+1. Nối repo `pckienuit/ie104-todo-23520804` trên Vercel (gói Hobby, `npm run build`, thư mục `dist`), kiểm tra `Settings -> Git` có Production Branch là `main`.
+2. Mở link `*.vercel.app` để kiểm tra bản production, mở PR đổi tiêu đề trong `index.html`, kiểm tra link preview và bấm giờ sau khi merge.
+3. Bổ sung ảnh chụp từ trình duyệt đã đăng nhập GitHub cho màn hình `Settings -> Branches` và ảnh PR đỏ khi đang mở có nút merge bị khóa.
 
-1. Add New - Project, chọn repo `pckienuit/ie104-todo-23520804`, giữ lệnh `npm run build`, thư mục `dist`.
-2. Settings - Git, kiểm tra Production Branch là `main`.
-3. Mở link `*.vercel.app`, thêm vài việc để kiểm tra bản thật.
-4. Mở một PR đổi tiêu đề trang trong `index.html`, lấy link preview Vercel xuất hiện trong PR, so với bản production.
-5. Merge, bấm giờ từ lúc merge đến lúc bản production đổi tiêu đề, ghi con số đo được vào báo cáo.
-
-Phần GitHub (1-3) đã xong nên khi Vercel được nối, mỗi lần `main` thay đổi là production tự cập nhật, mỗi PR có preview riêng.
+Ghi chú trạng thái trung thực: mã nguồn, test (unit/giao diện/E2E), CI workflow và cấu hình bảo vệ `main` đã được kiểm tra và sửa các lỗi lưu trữ/tiếp cận; tuy nhiên chưa thể chốt hoàn tất toàn bộ bài thực hành trước khi bổ sung Phần 4 (Vercel) và các ảnh chụp giao diện GitHub còn thiếu.
 
 ## Mở rộng A và B: không chọn
 
@@ -119,7 +158,7 @@ Không làm Firebase Crashlytics (A) và Firebase Analytics (B). Lý do: đề x
 
 **1. Trong `ci.yml`, dòng nào quyết định khi nào workflow chạy? Bỏ `needs` thì sao?**
 
-Khối `on:` quyết định: `pull_request` (mọi pull request) và `push: branches: [main]` (chỉ khi main thay đổi). Bỏ `needs: unit-and-build` thì job `e2e` chạy song song ngay từ đầu, không chờ unit test và build; như vậy E2E vẫn tốn máy ảo để chạy dù code không build được, và thời gian phản hồi PR lâu hơn vì E2E là job chậm nhất.
+Khối `on:` quyết định: `pull_request` (mọi pull request) và `push: branches: [main]` (chỉ khi main thay đổi). Với `needs: unit-and-build`, nếu `unit-and-build` fail thì job `e2e` bị skip nên tiết kiệm thời gian máy ảo runner (không cài Playwright/Chromium cho code đã hỏng), đổi lại khi cả hai job đều đậu thì tổng thời gian chạy tính từ lúc mở PR kéo dài bằng tổng thời gian hai job nối tiếp. Nếu bỏ `needs: unit-and-build`, hai job chạy song song ngay từ đầu: tổng thời gian chờ khi cả hai job đậu sẽ ngắn hơn (xấp xỉ thời gian của job chậm hơn), nhưng khi `unit-and-build` lỗi thì `e2e` vẫn chạy và tốn thêm phút runner.
 
 **2. Vì sao dùng `npm ci` mà không dùng `npm install` trên GitHub Actions?**
 
@@ -135,7 +174,7 @@ Thiếu status check bắt buộc, hoặc tên check cấu hình không khớp t
 
 **5. Vì sao test xanh mà website vẫn crash khi chạy thật? Crashlytics cho biết gì?**
 
-Test chỉ kiểm những tình huống mình nghĩ tới, với dữ liệu mình tạo ra; người dùng thật tạo ra dữ liệu và cách dùng chưa được test. Ví dụ kinh điển của đề: `loadTasks()` đọc `localStorage` bằng `JSON.parse`, nếu giá trị bị sửa thành dữ liệu hỏng thì trang trắng, mà không test nào ghi dữ liệu hỏng nên toàn bộ test vẫn xanh. Crashlytics (nếu bật) ghi lại lỗi chưa được bắt kèm stack, phiên bản code (mã commit), trình duyệt và thời điểm, nhờ đó biết lỗi xảy ra ở bản deploy nào và trong hoàn cảnh nào. Trong bài này tôi không chọn phần mở rộng A, nhưng đã đặt `loadTasks()` trong `try/catch` trả `[]` để dữ liệu hỏng không làm trắng trang, và có unit test cho đúng trường hợp đó.
+Test chỉ kiểm những tình huống mình nghĩ tới, với dữ liệu mình tạo ra; người dùng thật hoặc dữ liệu cũ có thể rơi vào ca chưa được kiểm. Ví dụ thực tế trong bài này: ngay cả khi `loadTasks()` đã bọc `JSON.parse` trong `try/catch`, nếu chỉ kiểm tra `Array.isArray(parsed)` mà không kiểm tra từng phần tử, một mảng chứa `null` vẫn lọt qua và làm render ném `Cannot read properties of null (reading 'done')` (trang trắng), hoặc `done: "false"` bị hiểu thành đã xong; ngoài ra nếu `useEffect` chạy ngay lúc mount thì còn tự ghi đè dữ liệu hỏng bằng `[]`. Crashlytics (nếu bật) ghi lại lỗi chưa được bắt kèm stack, phiên bản code (mã commit), trình duyệt và thời điểm, nhờ đó biết lỗi xảy ra ở bản deploy nào và trong hoàn cảnh nào. Dù không chọn phần mở rộng A, bản sửa sau audit đã kiểm tra schema từng phần tử (`id`, `title`, `done`), phân biệt `missing`/`corrupt`/`inaccessible`, giữ nguyên dữ liệu gốc không tự ghi đè, hiện cảnh báo tiếng Việt khi đọc/ghi lỗi hoặc xung đột đa tab, và bổ sung test hồi quy ở cả 3 mức.
 
 **6. Lỗi crash khác lỗi đã bắt (handled) thế nào?**
 
@@ -147,6 +186,7 @@ Tên công việc là nội dung do người dùng nhập, có thể chứa thô
 
 ## Ghi chú trung thực về môi trường đo
 
-- Máy local dùng Node v26.8.2, trong khi CI và `engines` của `package.json` là Node 24.x. Các số test/build ở mục Phần 1 là đo trên Node 26; CI chạy lại toàn bộ trên Node 24 và xanh.
-- Ảnh `01`, `02`, `03`, `10`, `11`, `12` là ảnh chụp nội dung output của lệnh thật, xuất từ chính file log/JSON đã lưu trong `artifacts/` và `docs/evidence/`; không có số liệu nào được viết lại bằng tay.
-- Mạng của máy khi làm bài chập chờn ở bước phân giải tên miền GitHub (nhiều lệnh `gh`/`git` phải chạy lại). Không có lệnh nào được sửa kết quả; chỉ chạy lại cho tới khi kết nối được.
+- Bộ số liệu và ảnh mới ở Phần 1 (`50` Vitest test, `7` E2E test, `build`) được chạy thật trên máy với Node `v24.24.0` (khớp `engines: 24.x` trong `package.json` và môi trường Node 24 của GitHub Actions); các lượt chạy trước đó trên máy dùng Node hệ thống `v26.8.2`.
+- Các ảnh `01`, `02`, `03`, `10`, `11`, `12` là ảnh dựng lại từ nội dung file log/JSON/CLI thật trong `artifacts/` và `docs/evidence/`, **không phải** ảnh chụp cửa sổ terminal hay giao diện web GitHub.
+- Các ảnh `06`–`09` và `14`–`17` là ảnh chụp giao diện ứng dụng render thật trên Chromium; các ảnh `04`, `05`, `13` là ảnh chụp giao diện web GitHub.
+- Không có số liệu log nào được sửa tay; mọi kết quả sai/thiếu đều ghi rõ hiện trạng.
