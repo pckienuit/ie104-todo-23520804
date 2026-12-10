@@ -1,0 +1,19 @@
+
+> ie104-todo-23520804@1.0.0 test:e2e
+> playwright test
+
+
+Running 10 tests using 6 workers
+
+  ✓   1 e2e/todo.spec.js:3:1 › thêm rồi hoàn thành một việc (542ms)
+  ✓   2 e2e/giao-dien.spec.js:21:1 › viền control và placeholder đạt tương phản tối thiểu (490ms)
+  ✓   3 e2e/loc.spec.js:3:1 › lọc việc chưa xong và đã xong (617ms)
+  ✓   5 e2e/luu-tru.spec.js:3:1 › tải lại trang vẫn còn danh sách và trạng thái hoàn thành (528ms)
+  ✓   6 e2e/toan-ven.spec.js:3:1 › thao tác từ DOM cũ ngay sau sự kiện storage không ghi đè bản mới của tab khác (514ms)
+  ✓   7 e2e/giao-dien.spec.js:50:1 › xóa hàng thì focus sang hàng còn lại thay vì body (256ms)
+  ✓   4 e2e/da-tab.spec.js:3:1 › hai tab đồng bộ, không mất việc của nhau (606ms)
+  ✓   8 e2e/toan-ven.spec.js:38:1 › trùng ID trong localStorage: báo lỗi, không hiện hàng và không ghi đè bản gốc (277ms)
+  ✓   9 e2e/giao-dien.spec.js:65:1 › hoàn thành việc trong bộ lọc Chưa xong thì focus sang việc kế tiếp (487ms)
+  ✓  10 e2e/toan-ven.spec.js:56:1 › dữ liệu hỏng: chặn thao tác và giữ bản nháp trong ô nhập (399ms)
+
+  10 passed (4.5s)
