@@ -143,28 +143,80 @@ describe('loadTasks và saveTasks', () => {
 
   it('lưu rồi đọc lại đúng danh sách', () => {
     const tasks = [createTask('Việc A'), createTask('Việc B')]
-    saveTasks(tasks)
+    const saved = saveTasks(tasks)
+    expect(saved.ok).toBe(true)
     expect(localStorage.getItem(STORAGE_KEY)).toBe(JSON.stringify(tasks))
-    expect(loadTasks()).toEqual(tasks)
+    expect(loadTasks().tasks).toEqual(tasks)
   })
 
-  it('chưa có dữ liệu thì trả mảng rỗng', () => {
-    expect(loadTasks()).toEqual([])
+  it('chưa có dữ liệu thì báo missing, không phải dữ liệu hỏng', () => {
+    expect(loadTasks()).toEqual({ tasks: [], state: 'missing', raw: null, dropped: 0 })
   })
 
-  it('dữ liệu hỏng không làm sập trang, trả mảng rỗng', () => {
+  it('JSON sai cú pháp: báo corrupt và giữ nguyên bản gốc', () => {
     localStorage.setItem(STORAGE_KEY, '{hỏng')
-    expect(loadTasks()).toEqual([])
+    const result = loadTasks()
+    expect(result.state).toBe('corrupt')
+    expect(result.raw).toBe('{hỏng')
+    expect(result.tasks).toEqual([])
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('{hỏng')
   })
 
-  it('dữ liệu không phải mảng thì trả mảng rỗng', () => {
+  it('dữ liệu không phải mảng thì báo corrupt', () => {
     localStorage.setItem(STORAGE_KEY, '{"a":1}')
-    expect(loadTasks()).toEqual([])
+    expect(loadTasks().state).toBe('corrupt')
   })
 
   it('giữ nguyên trạng thái hoàn thành khi đọc lại', () => {
     const task = createTask('Việc A')
     saveTasks(toggleTask([task], task.id))
-    expect(loadTasks()[0].done).toBe(true)
+    expect(loadTasks().tasks[0].done).toBe(true)
+  })
+
+  it('bỏ phần tử null, giữ việc hợp lệ và báo corrupt', () => {
+    const valid = { id: 't1', title: 'Việc A', done: false }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([valid, null]))
+    const result = loadTasks()
+    expect(result.state).toBe('corrupt')
+    expect(result.tasks).toEqual([valid])
+    expect(result.dropped).toBe(1)
+  })
+
+  it('loại phần tử sai kiểu id/title/done thay vì hiển thị sai', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 't1', title: 'Việc A', done: 'false' },
+        { id: 2, title: 'Việc B', done: false },
+        { id: 't3', title: '   ', done: false },
+        { id: 't4', title: 'Việc D', done: true },
+      ]),
+    )
+    const result = loadTasks()
+    expect(result.state).toBe('corrupt')
+    expect(result.tasks).toEqual([{ id: 't4', title: 'Việc D', done: true }])
+    expect(result.dropped).toBe(3)
+  })
+
+  it('phân biệt localStorage không truy cập được với dữ liệu hỏng', () => {
+    const blocked = {
+      getItem() {
+        throw new DOMException('blocked', 'SecurityError')
+      },
+    }
+    expect(loadTasks(blocked)).toEqual({ tasks: [], state: 'inaccessible', raw: null, dropped: 0 })
+  })
+
+  it('saveTasks trả lỗi thay vì ném khi hết dung lượng', () => {
+    const full = {
+      getItem: () => null,
+      setItem() {
+        throw new DOMException('full', 'QuotaExceededError')
+      },
+    }
+    const result = saveTasks([], full)
+    expect(result.ok).toBe(false)
+    expect(result.error).toMatch(/Chưa lưu được/)
+    expect(result.error).toMatch(/hết dung lượng/)
   })
 })

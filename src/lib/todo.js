@@ -67,27 +67,65 @@ export function removeTask(tasks, id) {
 
 export const STORAGE_KEY = 'todos'
 
-/**
- * Đọc danh sách đã lưu. Dữ liệu hỏng hoặc không phải mảng thì coi như danh sách rỗng.
- * ponytail: chỉ kiểm tra kiểu mảng, chưa kiểm từng phần tử; nâng cấp khi cần đồng bộ đa tab.
- */
-export function loadTasks() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
+const SAVE_ERROR =
+  'Chưa lưu được vào trình duyệt: localStorage bị chặn hoặc hết dung lượng. Thay đổi chỉ còn trong tab này và sẽ mất khi tải lại trang.'
+
+function isStoredTask(value) {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    typeof value.id === 'string' &&
+    value.id !== '' &&
+    typeof value.title === 'string' &&
+    value.title.trim() !== '' &&
+    typeof value.done === 'boolean'
+  )
 }
 
 /**
- * Ghi danh sách xuống localStorage. Trình duyệt chặn ghi thì bỏ qua, không làm sập trang.
- * @param {Array<{ id: string, title: string, done: boolean }>} tasks
+ * Đọc danh sách đã lưu, không sửa và không ghi đè dữ liệu gốc.
+ * state: 'ok' | 'missing' (chưa có) | 'corrupt' (JSON hoặc phần tử sai) | 'inaccessible' (không đọc được).
+ * Phần tử sai cấu trúc bị bỏ qua và đếm ở `dropped`; phần còn đọc được vẫn trả về.
+ * @param {Storage} [storage]
+ * @returns {{ tasks: Array<{ id: string, title: string, done: boolean }>, state: string, raw: string|null, dropped: number }}
  */
-export function saveTasks(tasks) {
+export function loadTasks(storage) {
+  let raw
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+    const store = storage ?? globalThis.localStorage
+    raw = store.getItem(STORAGE_KEY)
   } catch {
-    // Hết dung lượng hoặc chế độ riêng tư: danh sách vẫn dùng được trong phiên hiện tại.
+    return { tasks: [], state: 'inaccessible', raw: null, dropped: 0 }
+  }
+  if (raw === null) return { tasks: [], state: 'missing', raw: null, dropped: 0 }
+
+  let parsed
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    return { tasks: [], state: 'corrupt', raw, dropped: 0 }
+  }
+  if (!Array.isArray(parsed)) return { tasks: [], state: 'corrupt', raw, dropped: 0 }
+
+  const tasks = parsed.filter(isStoredTask)
+  const dropped = parsed.length - tasks.length
+  return { tasks, state: dropped > 0 ? 'corrupt' : 'ok', raw, dropped }
+}
+
+/**
+ * Ghi danh sách xuống localStorage. Không ném lỗi: trả `ok: false` kèm thông báo tiếng Việt.
+ * @param {Array<{ id: string, title: string, done: boolean }>} tasks
+ * @param {Storage} [storage]
+ * @returns {{ ok: boolean, raw: string, error: string }}
+ */
+export function saveTasks(tasks, storage) {
+  const raw = JSON.stringify(tasks)
+  try {
+    const store = storage ?? globalThis.localStorage
+    store.setItem(STORAGE_KEY, raw)
+    return { ok: true, raw, error: '' }
+  } catch {
+    return { ok: false, raw, error: SAVE_ERROR }
   }
 }
