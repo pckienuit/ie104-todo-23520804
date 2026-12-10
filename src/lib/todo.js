@@ -55,3 +55,12 @@ export function filterTasks(tasks, filter) {
   if (filter === 'done') return tasks.filter((task) => task.done)
   return tasks
 }
+
+/**
+ * Bỏ công việc có id tương ứng. Id không tồn tại thì trả lại danh sách y nguyên.
+ * @param {Array<{ id: string }>} tasks
+ * @param {string} id
+ */
+export function removeTask(tasks, id) {
+  return tasks.filter((task) => task.id !== id)
+}
