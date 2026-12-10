@@ -41,6 +41,11 @@ describe('createTask', () => {
     expect(a.done).toBe(false)
     expect(a.id).not.toBe(b.id)
   })
+
+  it('id mới không trùng khi tạo liên tiếp trong cùng một mili giây', () => {
+    const ids = new Set(Array.from({ length: 50 }, () => createTask('Việc').id))
+    expect(ids.size).toBe(50)
+  })
 })
 
 describe('toggleTask', () => {
@@ -218,5 +223,29 @@ describe('loadTasks và saveTasks', () => {
     expect(result.ok).toBe(false)
     expect(result.error).toMatch(/Chưa lưu được/)
     expect(result.error).toMatch(/hết dung lượng/)
+  })
+
+  it('trùng id: coi cả snapshot là hỏng, giữ raw và không trả hàng nào', () => {
+    const raw = JSON.stringify([
+      { id: 'same', title: 'Việc A', done: false },
+      { id: 'same', title: 'Việc B', done: false },
+    ])
+    localStorage.setItem(STORAGE_KEY, raw)
+
+    const result = loadTasks()
+
+    expect(result).toEqual({ tasks: [], state: 'duplicate', raw, dropped: 0 })
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+  })
+
+  it('saveTasks trả lỗi thay vì ném khi không serialize được', () => {
+    const circular = { id: 't1', title: 'Việc A', done: false }
+    circular.self = circular
+
+    const result = saveTasks([circular])
+
+    expect(result.ok).toBe(false)
+    expect(result.raw).toBe('')
+    expect(result.error).toMatch(/Chưa lưu được/)
   })
 })

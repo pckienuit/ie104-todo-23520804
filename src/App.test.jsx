@@ -143,7 +143,7 @@ it('mảng có phần tử null: giữ việc đọc được và không tự gh
   expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
 })
 
-it('dữ liệu hỏng: thêm việc trong tab vẫn không ghi đè bản gốc', async () => {
+it('dữ liệu hỏng: chặn thêm việc, giữ nội dung ô nhập và không ghi đè bản gốc', async () => {
   const user = userEvent.setup()
   const raw = '{hỏng'
   localStorage.setItem(STORAGE_KEY, raw)
@@ -152,9 +152,38 @@ it('dữ liệu hỏng: thêm việc trong tab vẫn không ghi đè bản gốc
   await user.type(screen.getByLabelText('Tên công việc'), 'Việc mới')
   await user.click(screen.getByRole('button', { name: 'Thêm' }))
 
-  expect(screen.getByText('Việc mới')).toBeInTheDocument()
+  expect(screen.getByLabelText('Tên công việc')).toHaveValue('Việc mới')
+  expect(screen.queryByRole('checkbox', { name: 'Việc mới' })).not.toBeInTheDocument()
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
   expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
-  expect(screen.getByRole('alert')).toHaveTextContent(/không được lưu/)
+  expect(screen.getByRole('alert')).toHaveTextContent(/chỉ đọc/)
+})
+
+it('chỉ đọc: phục hồi dữ liệu thì giữ bản nháp đang nhập và cho lưu tiếp', async () => {
+  const user = userEvent.setup()
+  localStorage.setItem(STORAGE_KEY, '{hỏng')
+  render(<App />)
+
+  await user.type(screen.getByLabelText('Tên công việc'), 'Nháp cần giữ')
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  expect(screen.getByLabelText('Tên công việc')).toHaveValue('Nháp cần giữ')
+
+  const next = JSON.stringify([{ id: 'o1', title: 'Việc thẻ B', done: false }])
+  act(() => {
+    localStorage.setItem(STORAGE_KEY, next)
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: next }))
+  })
+
+  expect(screen.getByLabelText('Tên công việc')).toHaveValue('Nháp cần giữ')
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(screen.getByText('Việc thẻ B')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Thêm' }))
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)).map((task) => task.title)).toEqual([
+    'Việc thẻ B',
+    'Nháp cần giữ',
+  ])
+  expect(screen.getByLabelText('Tên công việc')).toHaveValue('')
 })
 
 it('ghi thất bại: cảnh báo chưa lưu thay vì giả vờ đã lưu', async () => {
@@ -258,4 +287,56 @@ it('hoàn thành việc trong bộ lọc Chưa xong thì focus sang việc kế 
   await user.click(screen.getByRole('checkbox', { name: 'Việc A' }))
 
   expect(screen.getByRole('checkbox', { name: 'Việc B' })).toHaveFocus()
+})
+
+it('trùng ID: giữ nguyên bản gốc, không hiện hàng nào và báo dữ liệu hỏng', () => {
+  const raw = JSON.stringify([
+    { id: 'same', title: 'Việc A', done: false },
+    { id: 'same', title: 'Việc B', done: false },
+  ])
+  localStorage.setItem(STORAGE_KEY, raw)
+  render(<App />)
+
+  expect(screen.getByRole('alert')).toHaveTextContent(/trùng mã nhận diện/)
+  expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Xóa' })).not.toBeInTheDocument()
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+})
+
+it('thao tác từ DOM cũ ngay sau sự kiện storage không ghi đè bản mới của tab khác', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await user.type(screen.getByLabelText('Tên công việc'), 'Nháp thẻ A')
+
+  const remote = JSON.stringify([{ id: 'o1', title: 'Remote mới', done: false }])
+  localStorage.setItem(STORAGE_KEY, remote)
+
+  // Listener này đăng ký sau listener của app nên chạy sau khi app đã đổi
+  // `lastRaw` nhưng trước khi React render lại: submit vẫn dùng handler DOM cũ.
+  const staleSubmit = () => screen.getByRole('button', { name: 'Thêm' }).click()
+  window.addEventListener('storage', staleSubmit)
+  act(() => {
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: remote }))
+  })
+  window.removeEventListener('storage', staleSubmit)
+
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)).map((task) => task.title)).toEqual([
+    'Remote mới',
+    'Nháp thẻ A',
+  ])
+})
+
+it('tab khác gọi localStorage.clear() thì danh sách trống theo, không giữ hàng cũ', () => {
+  seedTasks([{ id: 't1', title: 'Việc cũ', done: false }])
+  render(<App />)
+  expect(screen.getByText('Việc cũ')).toBeInTheDocument()
+
+  act(() => {
+    localStorage.clear()
+    window.dispatchEvent(new StorageEvent('storage', { key: null, newValue: null }))
+  })
+
+  expect(screen.queryByText('Việc cũ')).not.toBeInTheDocument()
+  expect(screen.getByText('Chưa có việc nào.')).toBeInTheDocument()
 })

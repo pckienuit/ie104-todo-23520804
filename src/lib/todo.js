@@ -9,6 +9,8 @@ export const TITLE_MAX = 100
 let seq = 0
 
 function newId() {
+  const uuid = globalThis.crypto?.randomUUID?.()
+  if (uuid) return uuid
   seq += 1
   return `t${Date.now().toString(36)}${seq}`
 }
@@ -85,8 +87,9 @@ function isStoredTask(value) {
 
 /**
  * Đọc danh sách đã lưu, không sửa và không ghi đè dữ liệu gốc.
- * state: 'ok' | 'missing' (chưa có) | 'corrupt' (JSON hoặc phần tử sai) | 'inaccessible' (không đọc được).
+ * state: 'ok' | 'missing' (chưa có) | 'corrupt' (JSON hoặc phần tử sai) | 'duplicate' (trùng id) | 'inaccessible' (không đọc được).
  * Phần tử sai cấu trúc bị bỏ qua và đếm ở `dropped`; phần còn đọc được vẫn trả về.
+ * Trùng id thì cả danh sách bị coi là hỏng: một thao tác trên một hàng sẽ đụng hàng khác.
  * @param {Storage} [storage]
  * @returns {{ tasks: Array<{ id: string, title: string, done: boolean }>, state: string, raw: string|null, dropped: number }}
  */
@@ -110,6 +113,11 @@ export function loadTasks(storage) {
 
   const tasks = parsed.filter(isStoredTask)
   const dropped = parsed.length - tasks.length
+  const ids = new Set()
+  for (const task of tasks) {
+    if (ids.has(task.id)) return { tasks: [], state: 'duplicate', raw, dropped: 0 }
+    ids.add(task.id)
+  }
   return { tasks, state: dropped > 0 ? 'corrupt' : 'ok', raw, dropped }
 }
 
@@ -120,8 +128,9 @@ export function loadTasks(storage) {
  * @returns {{ ok: boolean, raw: string, error: string }}
  */
 export function saveTasks(tasks, storage) {
-  const raw = JSON.stringify(tasks)
+  let raw = ''
   try {
+    raw = JSON.stringify(tasks)
     const store = storage ?? globalThis.localStorage
     store.setItem(STORAGE_KEY, raw)
     return { ok: true, raw, error: '' }
