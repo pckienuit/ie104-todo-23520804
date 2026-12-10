@@ -34,7 +34,7 @@ Kết quả chạy thật trên máy (Node `v24.24.0`, khớp `engines: 24.x`), 
 
 ![Cửa sổ xterm: npm run test:e2e trả 10 test pass, EXIT=0, tại head 133e1e2, Node v24.24.0](images/28-terminal-npm-test-e2e-10.png)
 
-Con số tách theo tệp của lần chạy này, đọc từ JSON reporter (`artifacts/local/pr11-vitest.json` khi chạy trên máy): `src/lib/todo.test.js` 37 test, `src/App.test.jsx` 25 test.
+Con số tách theo tệp của lần chạy này, đọc từ JSON reporter: `src/lib/todo.test.js` 37 test, `src/App.test.jsx` 25 test. Log đầy đủ của hai lần chạy nằm trong `artifacts/local/pr11-vitest.log` và `artifacts/local/pr11-e2e.log`, kèm `artifacts/local/pr11-vitest.json` (62 test, 2 tệp).
 
 Ảnh dựng lại từ log của lần chạy tại head `64ea462` (cùng số 62/10), giữ làm bản ghi lịch sử chứ **không phải** ảnh chụp cửa sổ terminal:
 
