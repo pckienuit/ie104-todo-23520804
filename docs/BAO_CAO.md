@@ -7,7 +7,7 @@
 | Họ tên | Phan Chí Kiên |
 | MSSV | 23520804 |
 | Repo GitHub | https://github.com/pckienuit/ie104-todo-23520804 (public) |
-| Website production | Chưa gắn vào báo cáo này, xem mục "Phần 4" bên dưới |
+| Website production | https://ie104-todo-23520804.vercel.app |
 | Ứng dụng | Todo Vite + React 19, dữ liệu trong localStorage khóa `todos` |
 | Phạm vi làm | Phần bắt buộc 1-4. Không làm mở rộng A/B (Firebase) |
 
@@ -84,17 +84,17 @@ PR #4 đã đóng, không merge. Ảnh Actions xanh trên `main` và Actions đ�
 
 ![Log lỗi CI dựng từ file artifacts/ci/run-thu-loi.log](images/03-ci-do-log.png)
 
-Chưa có ảnh chụp trang pull request #4 lúc còn mở với dấu đỏ trên tab Checks và nút merge bị khóa: PR đã đóng, tab Checks hiện tại không còn nút merge, và phiên trình duyệt dùng cho bài này không đăng nhập GitHub. Phần này ghi nhận là còn thiếu, không dựng lại bằng ảnh mô phỏng.
+Ảnh chụp trang pull request #4 lúc còn mở, sau khi mở lại PR ngày 10/12/2026 để chụp lại bằng chứng (nhãn `chup-lai-bang-chung`): lần chạy mới tại head `e6ffd73` là run 48574027269, `unit-and-build` fail sau 9s, `e2e` skipped; nút merge bị khóa và GitHub báo nhánh chưa cập nhật với `main`. PR được đóng lại ngay sau khi chụp, không merge.
+
+![Trang PR #4 khi đang mở: check đỏ, e2e skipped, nút Merge pull request bị khóa](images/18-pr4-do-merge-khoa.png)
 
 Ghi chú có thật: lần chạy CI của PR #2 (run 48555066900) job `e2e` fail ngay ở bước `npx playwright install --with-deps chromium` với thông báo `E: Unable to locate package fonts-unifont` và các gói font khác. Log chỉ cho thấy repository gói của máy ảo không tìm thấy các gói đó; log không nêu nguyên nhân (kết nối mạng, trạng thái image hay nguồn gói), nên báo cáo không khẳng định nguyên nhân. Tôi bấm "Re-run failed jobs", lần chạy lại xanh (e2e 33s). Vì vậy PR #2 có hai lần chạy job e2e trong lịch sử Actions.
 
 ## Phần 3: pull request, bảo vệ nhánh main, merge
 
-Cấu hình bảo vệ `main` đọc lại qua API (`gh api repos/pckienuit/ie104-todo-23520804/branches/main/protection`, dữ liệu gốc `docs/evidence/branch-protection.json`). Ảnh dưới đây là ảnh dựng từ JSON kết quả `gh api`, **không phải** ảnh chụp màn hình Settings trên web GitHub:
+Cấu hình bảo vệ `main` đọc lại qua API (`gh api repos/pckienuit/ie104-todo-23520804/branches/main/protection`, dữ liệu gốc `artifacts/vercel/branch-protection.json`), và ảnh dưới đây là ảnh chụp trực tiếp trang `Settings -> Branches -> Branch protection rule` trên web GitHub trong trình duyệt đã đăng nhập:
 
-![Kết quả JSON protection rule dựng từ gh api, không phải màn hình Settings web](images/10-branch-protection.png)
-
-Chưa có ảnh chụp trực tiếp trang `Settings -> Branches` trên web GitHub trong tài liệu này (cần trình duyệt đã đăng nhập tài khoản quản trị repo).
+![Trang Settings -> Branches của repo: rule main, bắt buộc unit-and-build và e2e, chặn cả admin](images/19-github-settings-branches.png)
 
 | Thiết lập | Giá trị đọc lại |
 | --- | --- |
@@ -121,7 +121,7 @@ Thử merge PR #4 khi CI đỏ, GitHub chặn thật:
 X Pull request #4 is not mergeable: the base branch policy prohibits the merge.
 ```
 
-(`mergeStateStatus: BLOCKED` với `unit-and-build: FAILURE`). Ảnh dưới đây là ảnh dựng từ output CLI `artifacts/ci/merge-bi-chan.txt`, **không có** nút merge bị khóa trên giao diện web; ảnh chụp nút merge bị khóa trên web GitHub hiện còn thiếu.
+(`mergeStateStatus: BLOCKED` với `unit-and-build: FAILURE`). Ảnh dưới đây là ảnh dựng từ output CLI `artifacts/ci/merge-bi-chan.txt`; ảnh chụp nút merge bị khóa trên web GitHub nằm ở mục Phần 2 (`images/18-pr4-do-merge-khoa.png`).
 
 ![Output CLI bị chặn merge dựng từ artifacts/ci/merge-bi-chan.txt](images/12-merge-bi-chan.png)
 
@@ -140,15 +140,55 @@ error: failed to push some refs to 'https://github.com/pckienuit/ie104-todo-2352
 
 ## Phần 4: deploy Vercel
 
-Chưa hoàn thành trong phạm vi bản báo cáo hiện tại: chưa gắn link preview, link production và số đo thời gian từ lúc merge đến lúc production cập nhật.
+Repo `pckienuit/ie104-todo-23520804` được nối trực tiếp với Vercel qua Vercel for GitHub; mỗi lần `main` đổi thì Vercel tự build và deploy bản mới, mỗi pull request có một bản preview riêng.
 
-Việc cần làm để hoàn tất Phần 4 và các ảnh còn thiếu:
+| Mục | Giá trị đọc lại |
+| --- | --- |
+| Link production | https://ie104-todo-23520804.vercel.app |
+| Link preview của PR đổi tiêu đề (#7) | https://ie104-todo-23520804-git-pr-tieu-929aaa-phan-chi-kiens-projects.vercel.app |
+| Tài khoản, gói | `phan-chi-kiens-projects`, gói Hobby |
+| Repo đã nối | `pckienuit/ie104-todo-23520804`, trạng thái "Connected" trên `Settings -> Git` |
+| Framework, build | Vite (Vercel tự nhận), Build Command `npm run build`, Output Directory `dist`, Root `./` |
+| Production Branch | `main` (`Settings -> Environments`: hàng Production theo dõi nhánh `main`) |
+| Deploy production đầu tiên | 2026-12-10, trang "Deployed to Production" báo 8 giây, deployment `ie104-todo-23520804-o8xpwod7k-phan-chi-kiens-projects.vercel.app` |
+| Bản production hiện tại | deployment của commit `209eda3`, Environment `Production`, badge `Current`, Duration 5s, branch `main` |
 
-1. Nối repo `pckienuit/ie104-todo-23520804` trên Vercel (gói Hobby, `npm run build`, thư mục `dist`), kiểm tra `Settings -> Git` có Production Branch là `main`.
-2. Mở link `*.vercel.app` để kiểm tra bản production, mở PR đổi tiêu đề trong `index.html`, kiểm tra link preview và bấm giờ sau khi merge.
-3. Bổ sung ảnh chụp từ trình duyệt đã đăng nhập GitHub cho màn hình `Settings -> Branches` và ảnh PR đỏ khi đang mở có nút merge bị khóa.
+Thực nghiệm đổi tiêu đề trang của đề:
 
-Ghi chú trạng thái trung thực: mã nguồn, test (unit/giao diện/E2E), CI workflow và cấu hình bảo vệ `main` đã được kiểm tra và sửa các lỗi lưu trữ/tiếp cận; tuy nhiên chưa thể chốt hoàn tất toàn bộ bài thực hành trước khi bổ sung Phần 4 (Vercel) và các ảnh chụp giao diện GitHub còn thiếu.
+1. Mở PR #7 từ nhánh `pr/tieu-de-trang-23520804`, chỉ đổi một dòng trong `index.html`: `<title>Việc cần làm</title>` thành `<title>Việc cần làm | IE104 23520804</title>`. Commit `9838993`, sau đó merge `main` vào nhánh (commit `8105e5d`) để đáp ứng điều kiện nhánh phải cập nhật với `main`.
+2. CI xanh trước khi merge tại head `8105e5d`: run [48575666560](https://github.com/pckienuit/ie104-todo-23520804/actions/runs/48575666560), `unit-and-build` 14s, `e2e` 1m4s, run kết luận Success.
+3. Vercel bot gắn link preview [ie104-todo-23520804-git-pr-tieu-929aaa-phan-chi-kiens-projects.vercel.app](https://ie104-todo-23520804-git-pr-tieu-929aaa-phan-chi-kiens-projects.vercel.app) ngay trong PR #7 (deployment `7ayppjupmLki6a3QLLjaAZNdza6A`, trạng thái Ready). Bản preview trả `document.title` là `Việc cần làm | IE104 23520804`, trong khi bản production lúc đó vẫn là `Việc cần làm`.
+4. Merge bằng `gh pr merge 7 --merge --match-head-commit 8105e5d...`, GitHub đọc lại `mergedAt = 2026-12-10T15:13:51Z`, merge commit `209eda3`.
+5. Vercel tạo deployment mới cho commit `209eda3` ở Environment `Production`, trạng thái `Ready`, Duration 5s, gắn domain `ie104-todo-23520804.vercel.app` và đặt làm bản `Current`.
+
+Số đo thời gian từ lúc merge đến lúc production cập nhật:
+
+| Mốc | Giá trị | Nguồn |
+| --- | --- | --- |
+| `mergedAt` của PR #7 | 2026-12-10T15:13:51Z | `gh pr view 7 --json mergedAt` |
+| Vercel báo check `Vercel` success cho commit `209eda3` | 2026-12-10T15:14:00Z | `gh api .../commits/209eda3.../status` (status context `Vercel`) |
+| Chênh lệch | 9 giây | hai mốc trên |
+| Thời gian build của chính deployment | 5 giây | trang Deployment Details trên Vercel |
+
+Tôi cũng tự gọi HTTP vào domain production để xác nhận, nhưng script ghi mẫu chỉ còn đúng một mẫu trước merge (`2026-12-10T22:12:06+07:00`, tiêu đề cũ) rồi dừng vì lỗi tiến trình, nên cửa sổ quan sát độc lập chỉ là khoảng `15:12:06Z` đến `15:17:12Z`, không dùng để tính số đo. Con số 9 giây ở trên là chênh lệch giữa hai dấu thời gian thật của GitHub và Vercel, không phải số ước lượng.
+
+Ảnh và tệp bằng chứng:
+
+![Source của bản preview PR #7 trong Chromium: title mới, deployment id dpl_7aypjpupmLki6a3QLLjaAZNdza6A](images/20-vercel-preview-tieu-de-moi.png)
+
+![Source của bản production sau merge trong Chromium: title mới](images/21-vercel-production-tieu-de-sau-merge.png)
+
+![Trang Deployment Details của commit 209eda3: Production, Current, Duration 5s, branch main](images/22-vercel-deployment-production.png)
+
+![Actions run 48575666560 của PR #7: unit-and-build và e2e xanh trước khi merge](images/23-actions-pr7-xanh.png)
+
+![Giao diện production render thật sau merge](images/24-vercel-ui-production.png)
+
+Tệp thô trong `artifacts/vercel/`: `prod-truoc-merge.html` (title `Việc cần làm`), `prod-sau-merge.html` (title `Việc cần làm | IE104 23520804`), `prod-sau-merge.headers` (HTTP/2 200, `server: Vercel`), `poll-production.jsonl` (mẫu duy nhất trước merge), `branch-protection.json`.
+
+Hai điểm cần biết khi mở link: bản preview đang bật Vercel Authentication mặc định nên gọi không kèm phiên đăng nhập sẽ trả 302 về trang đăng nhập Vercel, còn bản production mở công khai HTTP 200; và ảnh `20`, `21` là ảnh chụp trang view-source trong Chromium, không có thanh địa chỉ, nên tiêu đề được đối chiếu thêm bằng hai tệp HTML thô ở trên.
+
+Ghi chú trạng thái trung thực: phần Vercel (nhập repo, build `npm run build` ra `dist`, Production Branch `main`, preview, production, số đo sau merge) đã hoàn tất và có bằng chứng đọc lại từ GitHub, Vercel và HTTP thật. Các thay đổi mã nguồn sau audit tiếp tục đi qua pull request riêng và không nằm trong phần này; báo cáo không khẳng định gì thêm về đồng bộ đa tab ngoài những gì đã ghi ở Phần 1.
 
 ## Mở rộng A và B: không chọn
 
@@ -189,4 +229,6 @@ Tên công việc là nội dung do người dùng nhập, có thể chứa thô
 - Bộ số liệu và ảnh mới ở Phần 1 (`50` Vitest test, `7` E2E test, `build`) được chạy thật trên máy với Node `v24.24.0` (khớp `engines: 24.x` trong `package.json` và môi trường Node 24 của GitHub Actions); các lượt chạy trước đó trên máy dùng Node hệ thống `v26.8.2`.
 - Các ảnh `01`, `02`, `03`, `10`, `11`, `12` là ảnh dựng lại từ nội dung file log/JSON/CLI thật trong `artifacts/` và `docs/evidence/`, **không phải** ảnh chụp cửa sổ terminal hay giao diện web GitHub.
 - Các ảnh `06`–`09` và `14`–`17` là ảnh chụp giao diện ứng dụng render thật trên Chromium; các ảnh `04`, `05`, `13` là ảnh chụp giao diện web GitHub.
+- Các ảnh `18`–`24` chụp ngày 10/12/2026 từ trình duyệt đã đăng nhập: `18` và `19` là giao diện web GitHub (PR #4 lúc mở lại và trang Settings -> Branches), `20`, `21`, `24` là Chromium render trang thật (hai ảnh view-source và một ảnh giao diện production), `22` là dashboard Vercel, `23` là trang Actions của run 48575666560.
+- Số đo Phần 4 dùng dấu thời gian đọc lại từ GitHub và Vercel; script tự gọi HTTP chỉ giữ được một mẫu trước merge nên khoảng quan sát riêng không dùng để tính số đo, đã ghi rõ ngay trong mục Phần 4.
 - Không có số liệu log nào được sửa tay; mọi kết quả sai/thiếu đều ghi rõ hiện trạng.
