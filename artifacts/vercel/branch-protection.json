@@ -1,0 +1,17 @@
+{
+  "read_at_utc": "2026-12-10T15:25:00Z",
+  "repo": "pckienuit/ie104-todo-23520804",
+  "source": "gh api repos/pckienuit/ie104-todo-23520804/branches/main/protection",
+  "summary": {
+    "required_pull_request_reviews": {
+      "required_approving_review_count": 0
+    },
+    "required_status_checks": {
+      "strict": true,
+      "contexts": ["unit-and-build", "e2e"]
+    },
+    "enforce_admins": true,
+    "allow_force_pushes": false,
+    "allow_deletions": false
+  }
+}

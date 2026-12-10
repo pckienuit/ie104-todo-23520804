@@ -1,0 +1,16 @@
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 486
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline
+content-type: text/html; charset=utf-8
+date: Thu, 10 Dec 2026 15:25:19 GMT
+etag: "295e1cb8e57d76025b1265e5e1115a0f"
+last-modified: Thu, 10 Dec 2026 15:17:12 GMT
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-vercel-cache: HIT
+x-vercel-id: sin1::psv4h-1796916319098-ca707afabdf6
+content-length: 418
+
