@@ -1,0 +1,138 @@
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.add-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.add-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid #b9b8b2;
+  border-radius: 8px;
+}
+
+.add-row input::placeholder {
+  color: #9a9a94;
+}
+
+.add-row input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.add-row button {
+  min-height: 44px;
+  padding: 0 20px;
+  font: inherit;
+  font-weight: 500;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.add-row button:hover {
+  background: #195a4b;
+}
+
+.error {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.count {
+  margin: 24px 0 8px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 0;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list .row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  cursor: pointer;
+}
+
+.list input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.list .title {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.list li.done .title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 24px 16px 48px;
+  }
+
+  .add-row button {
+    padding: 0 14px;
+  }
+}

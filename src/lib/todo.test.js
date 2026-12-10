@@ -1,0 +1,78 @@
+import { describe, it, expect } from 'vitest'
+import { createTask, toggleTask, countRemaining } from './todo'
+
+describe('createTask', () => {
+  it('từ chối tên rỗng', () => {
+    expect(() => createTask('')).toThrow()
+  })
+
+  it('từ chối tên chỉ có khoảng trắng', () => {
+    expect(() => createTask('   ')).toThrow()
+  })
+
+  it('bỏ khoảng trắng hai đầu tên', () => {
+    expect(createTask('  Mua sữa  ').title).toBe('Mua sữa')
+  })
+
+  it('chấp nhận tên đúng 1 ký tự', () => {
+    expect(createTask('a').title).toHaveLength(1)
+  })
+
+  it('chấp nhận tên đúng 100 ký tự', () => {
+    expect(createTask('a'.repeat(100)).title).toHaveLength(100)
+  })
+
+  it('từ chối tên 101 ký tự', () => {
+    expect(() => createTask('a'.repeat(101))).toThrow()
+  })
+
+  it('tạo việc ở trạng thái chưa xong với id riêng', () => {
+    const a = createTask('Việc A')
+    const b = createTask('Việc A')
+    expect(a.done).toBe(false)
+    expect(a.id).not.toBe(b.id)
+  })
+})
+
+describe('toggleTask', () => {
+  it('đánh dấu hoàn thành rồi bỏ hoàn thành', () => {
+    const task = createTask('Nộp báo cáo')
+    const done = toggleTask([task], task.id)
+    expect(done[0].done).toBe(true)
+    expect(toggleTask(done, task.id)[0].done).toBe(false)
+  })
+
+  it('giữ nguyên danh sách khi id không tồn tại', () => {
+    const task = createTask('Việc A')
+    const tasks = [task]
+    const next = toggleTask(tasks, 'khong-co')
+    expect(next).toEqual(tasks)
+    expect(next).not.toBe(tasks)
+  })
+
+  it('không sửa mảng gốc', () => {
+    const task = createTask('Việc A')
+    const tasks = [task]
+    toggleTask(tasks, task.id)
+    expect(tasks[0].done).toBe(false)
+  })
+})
+
+describe('countRemaining', () => {
+  it('trả về 0 với danh sách rỗng', () => {
+    expect(countRemaining([])).toBe(0)
+  })
+
+  it('đếm đúng số việc chưa xong trong danh sách trộn', () => {
+    const a = createTask('Việc A')
+    const b = createTask('Việc B')
+    const c = createTask('Việc C')
+    const tasks = toggleTask([a, b, c], b.id)
+    expect(countRemaining(tasks)).toBe(2)
+  })
+
+  it('trả về 0 khi mọi việc đã xong', () => {
+    const task = createTask('Việc A')
+    expect(countRemaining(toggleTask([task], task.id))).toBe(0)
+  })
+})
