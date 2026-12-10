@@ -3,6 +3,9 @@ logs
 *.log
 npm-debug.log*
 
+# Log bằng chứng chạy test/CI thì giữ lại
+!artifacts/**/*.log
+
 node_modules
 dist
 dist-ssr

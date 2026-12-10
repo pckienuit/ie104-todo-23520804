@@ -1,0 +1,42 @@
+unit-and-build	Run npm test	﻿2026-12-10T13:27:10.7502773Z ##[group]Run npm test
+[36;1mnpm test[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+
+> ie104-todo-23520804@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/ie104-todo-23520804/ie104-todo-23520804[39m
+
+ [32m✓[39m src/lib/todo.test.js [2m([22m[2m27 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [31m❯[39m src/App.test.jsx [2m([22m[2m9 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 489[2mms[22m[39m
+[31m   [31m×[31m thêm việc mới và cập nhật bộ đếm[39m[32m 103[2mms[22m[39m
+   [32m✓[39m báo lỗi và không thêm khi tên chỉ có khoảng trắng[32m 29[2mms[22m[39m
+   [32m✓[39m đánh dấu hoàn thành bằng checkbox mang tên việc[32m 48[2mms[22m[39m
+   [32m✓[39m hiện trạng thái rỗng khi chưa có việc[32m 2[2mms[22m[39m
+   [32m✓[39m lọc việc chưa xong và đã xong bằng ba nút lọc[32m 115[2mms[22m[39m
+[31m   [31m×[31m báo không khớp bộ lọc khi bộ lọc đang chọn không có việc nào[39m[32m 48[2mms[22m[39m
+[31m   [31m×[31m xóa việc bằng nút Xóa và cập nhật bộ đếm[39m[32m 60[2mms[22m[39m
+   [32m✓[39m xóa việc cuối cùng thì hiện lại trạng thái rỗng[32m 43[2mms[22m[39m
+   [32m✓[39m giữ danh sách sau khi ứng dụng được gắn lại từ đầu[32m 37[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/App.test.jsx[2m > [22mthêm việc mới và cập nhật bộ đếm
+[31m[1mTestingLibraryElementError[22m: Unable to find an element with the text: Còn 2 việc. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"app"[31m
+    [36m>[31m
+      [36m<h1>[31m
+        [0mViệc cần làm[0m
+      [36m</h1>[31m
+      [36m<form[31m
+        [33mclass[31m=[32m"add-form"[31m
+        [33mnovalidate[31m=[32m""[31m
+      [36m>[31m
+        [36m<label[31m
